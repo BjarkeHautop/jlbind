@@ -18,6 +18,7 @@ navbar:
         - build-options
         - text: "---"
         - articles/performance
+    - news
 
 reference:
   - title: "Building the library"
