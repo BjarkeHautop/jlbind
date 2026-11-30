@@ -24,7 +24,7 @@ Invisibly, a list with:
 
 - `julia`: a list with `path` (`NA` if Julia was not found), `source` (`"argument"`, `"JULIA"` or `"PATH"`), `version` (`NA` if it could not be run) and `ok` (whether it is Julia 1.13 or later).
 
-- `library`: the shared library, a list with `path`, `how` (`"loaded"`, `"failed to load"`, `"JLBIND_LIBRARY"` or `"default"`), `exists`, `build` (how it was built: the jlbind and Julia versions, when, whether it is trimmed, the CPU target and the CPU it was built on, any extra Julia arguments, whether it is a bundle and the salt of a private runtime, or `NULL`), `problems` (why it should be rebuilt or cannot load; empty if none) and `objects` (how many Julia objects R holds references to, or `NULL` if it isn’t loaded).
+- `library`: the shared library, a list with `path`, `how` (`"loaded"`, `"failed to load"`, `"JLBIND_LIBRARY"` or `"default"`), `exists`, `build` (how it was built: the jlbind and Julia versions, when, whether it is trimmed, the CPU target and the CPU it was built on, any extra Julia arguments, whether it is a bundle and the salt of a private runtime, or `NULL`), `problems` (why it should be rebuilt or cannot load; empty if none, as when it has not been built but no installed package uses it) and `objects` (how many Julia objects R holds references to, or `NULL` if it isn’t loaded).
 
 - `private`: the private libraries packages use, each a list like `library`, with `how` `"loaded"`, `"failed to load"` or `"private"`.
 
@@ -39,8 +39,7 @@ jlbind_sitrep()
 #> ── Julia (for building the library)
 #> ✖ not found: install Julia >= 1.13, or set the JULIA environment variable to its path
 #> ── Library
-#> ✖ /home/runner/.cache/R/jlbind/library/jlbind.so (default)
-#> ✖ it has not been built
+#>   /home/runner/.cache/R/jlbind/library/jlbind.so: not built, and not needed, as no installed package uses jlbind
 #> ── Packages that use jlbind
 #>   none installed
 #> ── Threads

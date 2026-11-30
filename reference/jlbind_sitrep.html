@@ -418,7 +418,7 @@ Path to the <code>julia</code> executable. By default, the <code>JULIA</code> en
 <p><code>julia</code>: a list with <code>path</code> (<code>NA</code> if Julia was not found), <code>source</code> (<code>"argument"</code>, <code>"JULIA"</code> or <code>"PATH"</code>), <code>version</code> (<code>NA</code> if it could not be run) and <code>ok</code> (whether it is Julia 1.13 or later).</p>
 </li>
 <li>
-<p><code>library</code>: the shared library, a list with <code>path</code>, <code>how</code> (<code>"loaded"</code>, <code>"failed to load"</code>, <code>"JLBIND_LIBRARY"</code> or <code>"default"</code>), <code>exists</code>, <code>build</code> (how it was built: the jlbind and Julia versions, when, whether it is trimmed, the CPU target and the CPU it was built on, any extra Julia arguments, whether it is a bundle and the salt of a private runtime, or <code>NULL</code>), <code>problems</code> (why it should be rebuilt or cannot load; empty if none) and <code>objects</code> (how many Julia objects R holds references to, or <code>NULL</code> if it isn’t loaded).</p>
+<p><code>library</code>: the shared library, a list with <code>path</code>, <code>how</code> (<code>"loaded"</code>, <code>"failed to load"</code>, <code>"JLBIND_LIBRARY"</code> or <code>"default"</code>), <code>exists</code>, <code>build</code> (how it was built: the jlbind and Julia versions, when, whether it is trimmed, the CPU target and the CPU it was built on, any extra Julia arguments, whether it is a bundle and the salt of a private runtime, or <code>NULL</code>), <code>problems</code> (why it should be rebuilt or cannot load; empty if none, as when it has not been built but no installed package uses it) and <code>objects</code> (how many Julia objects R holds references to, or <code>NULL</code> if it isn’t loaded).</p>
 </li>
 <li>
 <p><code>private</code>: the private libraries packages use, each a list like <code>library</code>, with <code>how</code> <code>"loaded"</code>, <code>"failed to load"</code> or <code>"private"</code>.</p>
@@ -436,12 +436,11 @@ Path to the <code>julia</code> executable. By default, the <code>JULIA</code> en
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ── Julia (for building the library)</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✖ not found: install Julia &gt;= 1.13, or set the JULIA environment variable to its path</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ── Library</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✖ /home/runner/.cache/R/jlbind/library/jlbind.so (default)</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ✖ it has not been built</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ── Packages that use jlbind</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   none installed</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ── Threads</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   1 Julia thread (JULIA_NUM_THREADS unset)</span></span></code></pre></div>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   /home/runner/.cache/R/jlbind/library/jlbind.so: not built, and not needed, as no installed package uses jlbind</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ── Packages that use jlbind</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   none installed</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ── Threads</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   1 Julia thread (JULIA_NUM_THREADS unset)</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </div>
