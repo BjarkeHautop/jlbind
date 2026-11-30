@@ -55,7 +55,7 @@ See [Get started with jlbind](https://bjarkehautop.github.io/jlbind/vignettes/jl
 
 ## Packages using jlbind
 
-- [CausalStructures](https://bjarkehautop.github.io/CausalStructures/): causal graphs (DAGs, CPDAGs, PAGs, …) and identification, from [CausalStructures.jl](https://github.com/BjarkeHautop/CausalStructures.jl). Its [binding package](https://github.com/BjarkeHautop/CausalStructures/blob/main/inst/julia/src/csjl.jl) shows some advanced usage, such as:
+- [CausalStructures](https://bjarkehautop.github.io/CausalStructures/): causal graphs (DAGs, CPDAGs, PAGs, …) and identification, from [CausalStructures.jl](https://github.com/BjarkeHautop/CausalStructures.jl). Its releases ship [pre-built libraries](https://bjarkehautop.github.io/jlbind/vignettes/build-options.html#offering-pre-built-libraries) for Linux, macOS and Windows, so users don’t need Julia. Its [binding package](https://github.com/BjarkeHautop/CausalStructures/blob/main/inst/julia/src/CausalStructuresBindings.jl) shows some advanced usage, such as:
   - R holds graphs of an abstract type (`RRef{CausalGraph}`), and each function branches on the concrete class (DAG, PAG, …) with `@narrow`.
   - Graphs survive `saveRDS()`/`readRDS()` via ALTREP (`r_saved_by` and `r_restore`).
   - Large results (edge lists, data frames) are built in place through R’s C API.

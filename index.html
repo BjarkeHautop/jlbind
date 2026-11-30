@@ -428,7 +428,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </section><section id="packages-using-jlbind" class="level2"><h2 class="anchored" data-anchor-id="packages-using-jlbind">Packages using jlbind</h2>
 <ul>
 <li>
-<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>: causal graphs (DAGs, CPDAGs, PAGs, …) and identification, from <a href="https://github.com/BjarkeHautop/CausalStructures.jl">CausalStructures.jl</a>. Its <a href="https://github.com/BjarkeHautop/CausalStructures/blob/main/inst/julia/src/csjl.jl">binding package</a> shows some advanced usage, such as:
+<a href="https://bjarkehautop.github.io/CausalStructures/">CausalStructures</a>: causal graphs (DAGs, CPDAGs, PAGs, …) and identification, from <a href="https://github.com/BjarkeHautop/CausalStructures.jl">CausalStructures.jl</a>. Its releases ship <a href="https://bjarkehautop.github.io/jlbind/vignettes/build-options.html#offering-pre-built-libraries">pre-built libraries</a> for Linux, macOS and Windows, so users don’t need Julia. Its <a href="https://github.com/BjarkeHautop/CausalStructures/blob/main/inst/julia/src/CausalStructuresBindings.jl">binding package</a> shows some advanced usage, such as:
 <ul>
 <li>R holds graphs of an abstract type (<code>RRef{CausalGraph}</code>), and each function branches on the concrete class (DAG, PAG, …) with <code>@narrow</code>.</li>
 <li>Graphs survive <code>saveRDS()</code>/<code>readRDS()</code> via ALTREP (<code>r_saved_by</code> and <code>r_restore</code>).</li>
