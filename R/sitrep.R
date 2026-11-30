@@ -19,7 +19,8 @@
 #'     it is trimmed, the CPU target and the CPU it was built on, any extra
 #'     Julia arguments, whether it is a bundle and the salt of a private
 #'     runtime, or `NULL`), `problems` (why it should be rebuilt or cannot
-#'     load; empty if none) and `objects` (how many Julia objects R holds
+#'     load; empty if none, as when it has not been built but no installed
+#'     package uses it) and `objects` (how many Julia objects R holds
 #'     references to, or `NULL` if it isn't loaded).
 #'   * `private`: the private libraries packages use, each a list like
 #'     `library`, with `how` `"loaded"`, `"failed to load"` or `"private"`.
@@ -66,6 +67,16 @@ jlbind_sitrep <- function(julia = NULL) {
     drop = FALSE
   ]
   rownames(clients) <- NULL
+  # The shared library install_library() would build is missing only for the
+  # packages that use it: when each has a private library, as after
+  # install_library(method = "download"), it isn't needed.
+  if (
+    report$library$how == "default" &&
+      !report$library$exists &&
+      !any(clients$library == report$library$path)
+  ) {
+    report$library$problems <- character()
+  }
   clients$bound <- clients$package %in% .state$bound
   report$clients <- clients[
     c("package", "version", "built", "status", "bound", "library")
@@ -215,8 +226,29 @@ object_count <- function() {
     )
   }
 
-  head("Library")
-  .print_library(report$library, line, mark)
+  shared <- report$library
+  head(if (length(report$private)) "Shared library" else "Library")
+  if (!shared$exists && !length(shared$problems)) {
+    # Not built, and no installed package uses it (see jlbind_sitrep()).
+    private <- unique(report$clients$package)
+    line(
+      "  ",
+      shared$path,
+      ": not built, and not needed",
+      if (length(private)) {
+        paste0(
+          " (",
+          paste(private, collapse = ", "),
+          if (length(private) > 1L) " have" else " has",
+          " a private library)"
+        )
+      } else {
+        ", as no installed package uses jlbind"
+      }
+    )
+  } else {
+    .print_library(shared, line, mark)
+  }
   for (lib in report$private) {
     pkgs <- report$clients$package[report$clients$library == lib$path]
     head(paste0("Private library of ", paste(pkgs, collapse = ", ")))

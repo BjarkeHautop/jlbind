@@ -22,7 +22,8 @@ be run) and \code{ok} (whether it is Julia 1.13 or later).
 it is trimmed, the CPU target and the CPU it was built on, any extra
 Julia arguments, whether it is a bundle and the salt of a private
 runtime, or \code{NULL}), \code{problems} (why it should be rebuilt or cannot
-load; empty if none) and \code{objects} (how many Julia objects R holds
+load; empty if none, as when it has not been built but no installed
+package uses it) and \code{objects} (how many Julia objects R holds
 references to, or \code{NULL} if it isn't loaded).
 \item \code{private}: the private libraries packages use, each a list like
 \code{library}, with \code{how} \code{"loaded"}, \code{"failed to load"} or \code{"private"}.

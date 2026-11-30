@@ -228,6 +228,36 @@ test_that("jlbind_sitrep() reports a missing Julia and library", {
   expect_match(out, "has not been built", all = FALSE)
 })
 
+test_that("a missing shared library no package uses is not a problem", {
+  local_state()
+  withr::local_envvar(
+    R_USER_CACHE_DIR = withr::local_tempdir(),
+    R_USER_CONFIG_DIR = withr::local_tempdir(),
+    JLBIND_LIBRARY = NA
+  )
+  clients <- fake_clients("a")
+  .write_private("a")
+  fake_library(clients, dir = .private_dir("a"), private = "jla")
+  local_mocked_bindings(
+    jlbind_clients = function(lib.loc = NULL) clients,
+    .locate_julia = function(julia) list(path = "", source = "PATH")
+  )
+  out <- capture.output({
+    report <- jlbind_sitrep()
+  })
+  expect_false(report$library$exists)
+  expect_equal(report$library$problems, character())
+  expect_match(out, "Shared library", fixed = TRUE, all = FALSE)
+  expect_match(
+    out,
+    "not built, and not needed (a has a private library)",
+    fixed = TRUE,
+    all = FALSE
+  )
+  expect_no_match(out, "has not been built")
+  expect_no_match(out, "install_library()", fixed = TRUE)
+})
+
 test_that("a bundle is stale only for `bundle`, not for the installed Julia", {
   clients <- fake_clients()
   dir <- fake_library(clients)
