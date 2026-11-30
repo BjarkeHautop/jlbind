@@ -4,6 +4,8 @@
 [![R-CMD-check](https://github.com/BjarkeHautop/jlbind/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/BjarkeHautop/jlbind/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/BjarkeHautop/jlbind/graph/badge.svg)](https://app.codecov.io/gh/BjarkeHautop/jlbind)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/jlbind)](https://CRAN.R-project.org/package=jlbind)
 <!-- badges: end -->
 
 Call Julia code from R without starting a Julia session.
