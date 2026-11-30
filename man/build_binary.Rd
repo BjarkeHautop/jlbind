@@ -18,8 +18,8 @@ build_binary(
 
 \item{out}{Directory to write the archive to.}
 
-\item{prune}{\code{NULL}, a function that removes files from the library's
-directory, or the path to an R script whose value is one.}
+\item{prune}{\code{NULL}, a function \verb{function(dir)} that deletes files from the
+library's directory \code{dir}, or the path to an R script that ends in one.}
 
 \item{check}{If \code{TRUE}, run the package's tests against the library first.}
 

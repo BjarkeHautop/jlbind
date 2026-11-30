@@ -16,8 +16,8 @@
 #'
 #' @param path Path to the package sources.
 #' @param out Directory to write the archive to.
-#' @param prune `NULL`, a function that removes files from the library's
-#'   directory, or the path to an R script whose value is one.
+#' @param prune `NULL`, a function `function(dir)` that deletes files from the
+#'   library's directory `dir`, or the path to an R script that ends in one.
 #' @param check If `TRUE`, run the package's tests against the library first.
 #' @param cpu_target The CPUs to compile for, as Julia's `--cpu-target`.
 #'   `"sysimage"`, JuliaC's default, compiles for the same CPUs as Julia's own
@@ -72,7 +72,7 @@ build_binary <- function(
   }
   if (!is.null(prune) && !is.function(prune)) {
     stop(
-      "`prune` must be a function, or an R script whose value is one.",
+      "`prune` must be a function, or an R script that ends in one.",
       call. = FALSE
     )
   }
