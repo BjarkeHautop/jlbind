@@ -9,10 +9,11 @@ fake_archive <- function(
   salt = .salt(pkg),
   bundle = TRUE,
   cpu_target = "generic",
+  os = .platform()[["OS"]],
   env = parent.frame()
 ) {
   dir <- withr::local_tempdir(.local_envir = env)
-  writeLines("not really a library", file.path(dir, .library_file()))
+  writeLines("not really a library", file.path(dir, .library_file(os)))
   write.dcf(
     data.frame(
       Package = pkg,

@@ -67,7 +67,7 @@ test_that("build_binary() builds, prunes and archives a private library", {
   # A prune script's value is the function.
   script <- withr::local_tempfile(fileext = ".R")
   writeLines("function(dir) unlink(file.path(dir, 'jlbind.so'))", script)
-  local_mocked_bindings(.library_file = function() "jlbind.so")
+  local_mocked_bindings(.library_file = function(...) "jlbind.so")
   expect_error(
     suppressMessages(build_binary(pkg, out, prune = script, check = FALSE)),
     "removed the library itself"
@@ -111,9 +111,12 @@ test_that("record_binaries() lists a release's libraries with their hashes", {
     c(readLines(desc), "URL: https://example.com, https://github.com/me/demo"),
     desc
   )
+  # Each archive holds the library of its own platform (jlbind.dylib, ...),
+  # whatever the platform recording them.
   archives <- c(
-    Linux = fake_archive("demo", "0.1.0"),
-    Windows = fake_archive("demo", "0.1.0")
+    Darwin = fake_archive("demo", "0.1.0", os = "Darwin"),
+    Linux = fake_archive("demo", "0.1.0", os = "Linux"),
+    Windows = fake_archive("demo", "0.1.0", os = "Windows")
   )
   args <- NULL
   local_mocked_bindings(.gh_download = function(repo, tag, pattern, dir) {
@@ -126,22 +129,25 @@ test_that("record_binaries() lists a release's libraries with their hashes", {
     }
     0L
   })
-  expect_message(file <- record_binaries(pkg), "Linux \\(x86_64\\), Windows")
+  expect_message(
+    file <- record_binaries(pkg),
+    "Darwin \\(x86_64\\), Linux \\(x86_64\\), Windows"
+  )
   expect_equal(
     args,
     list(repo = "me/demo", tag = "v0.1.0", pattern = "demo_0.1.0_*.tar.gz")
   )
   b <- .binaries("demo", file)
-  expect_equal(b$OS, c("Linux", "Windows"))
-  expect_equal(b$Version, c("0.1.0", "0.1.0"))
+  expect_equal(b$OS, c("Darwin", "Linux", "Windows"))
+  expect_equal(b$Version, rep("0.1.0", 3L))
   expect_equal(
-    b$URL[[1L]],
+    b$URL[[2L]],
     "https://github.com/me/demo/releases/download/v0.1.0/demo_0.1.0_Linux-x86_64.tar.gz"
   )
   expect_equal(b$SHA256, unname(vapply(archives, .sha256, "")))
 
   # An archive of another version is refused.
-  archives <- c(Linux = fake_archive("demo", "0.0.9"))
+  archives <- c(Linux = fake_archive("demo", "0.0.9", os = "Linux"))
   expect_error(record_binaries(pkg), "not the installed version 0.1.0")
 })
 

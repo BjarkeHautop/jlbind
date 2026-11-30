@@ -357,17 +357,25 @@
   .replace_dir(out, dir)
 }
 
-# Why the unpacked pre-built library in `dir` can't serve version `version`
-# of `pkg`, or NULL. It needs a private runtime, with salt `salt` if given.
-.binary_problem <- function(dir, pkg, version, salt = NULL) {
+# Why the unpacked pre-built library in `dir`, for the operating system `os`
+# (as Sys.info()[["sysname"]]), can't serve version `version` of `pkg`, or
+# NULL. It needs a private runtime, with salt `salt` if given.
+.binary_problem <- function(
+  dir,
+  pkg,
+  version,
+  salt = NULL,
+  os = .platform()[["OS"]]
+) {
   build <- .read_build(dir)
   clients <- .read_clients(dir)
+  lib <- .library_file(os)
   if (
-    !file.exists(file.path(dir, .library_file())) ||
+    !file.exists(file.path(dir, lib)) ||
       is.null(build) ||
       is.null(clients)
   ) {
-    return(paste0("the archive holds no ", .library_file(), " built by jlbind"))
+    return(paste0("the archive holds no ", lib, " built by jlbind"))
   }
   row <- clients[clients$Package == pkg, , drop = FALSE]
   if (!nrow(row)) {

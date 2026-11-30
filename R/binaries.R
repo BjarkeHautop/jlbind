@@ -286,7 +286,13 @@ record_binaries <- function(path = ".", repo = NULL, tag = NULL) {
     platform <- sub("\\.tar\\.gz$", "", substring(name, nchar(prefix) + 1L))
     unpacked <- tempfile("unpacked-", tmpdir = dir)
     utils::untar(archive, exdir = unpacked)
-    problem <- .binary_problem(unpacked, pkg, version)
+    # The archives are for other platforms than this one, too.
+    problem <- .binary_problem(
+      unpacked,
+      pkg,
+      version,
+      os = sub("-.*", "", platform)
+    )
     if (!is.null(problem)) {
       stop(name, " can't be used: ", problem, ".", call. = FALSE)
     }
@@ -307,7 +313,8 @@ record_binaries <- function(path = ".", repo = NULL, tag = NULL) {
   })
   file <- file.path(path, "inst", "jlbind", "binaries")
   dir.create(dirname(file), recursive = TRUE, showWarnings = FALSE)
-  write.dcf(do.call(rbind, records), file)
+  # One line per field, as URLs and hashes are read more easily unwrapped.
+  write.dcf(do.call(rbind, records), file, width = 10000L)
   message(
     "Wrote ",
     file,

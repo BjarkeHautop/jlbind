@@ -939,9 +939,9 @@ build_library <- function(
   file.path(tools::R_user_dir("jlbind", "cache"), "library")
 }
 
-.library_file <- function() {
+.library_file <- function(os = Sys.info()[["sysname"]]) {
   ext <- switch(
-    Sys.info()[["sysname"]],
+    os,
     Darwin = ".dylib",
     Windows = ".dll",
     ".so"
