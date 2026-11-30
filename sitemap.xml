@@ -2,114 +2,114 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bjarkehautop.github.io/jlbind/vignettes/using-clients.html</loc>
-    <lastmod>2026-11-30T13:29:04.414Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.291Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/jlbind/reference/install_library.html</loc>
-    <lastmod>2026-11-30T13:29:04.414Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.291Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/jlbind/index.html</loc>
-    <lastmod>2026-11-30T13:29:04.413Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.290Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/jlbind/reference/update_entrypoints.html</loc>
-    <lastmod>2026-11-30T13:29:04.414Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.291Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/jlbind/reference/is_bound.html</loc>
-    <lastmod>2026-11-30T13:29:04.414Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.291Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/jlbind/vignettes/articles/performance.html</loc>
-    <lastmod>2026-11-30T13:29:04.415Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.292Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/jlbind/reference/bind_client.html</loc>
-    <lastmod>2026-11-30T13:29:04.414Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.291Z</lastmod>
   </url>
   <url>
     <loc>https://bjarkehautop.github.io/jlbind/vignettes/build-options.html</loc>
-    <lastmod>2026-11-30T13:29:04.414Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.291Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/vignettes/jlbind.html</loc>
-    <lastmod>2026-11-30T13:29:04.417Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.296Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/build_binary.html</loc>
-    <lastmod>2026-11-30T13:29:04.416Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.294Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/jlbind_clients.html</loc>
-    <lastmod>2026-11-30T13:29:04.416Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.294Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/use_jlbind_binaries.html</loc>
-    <lastmod>2026-11-30T13:29:04.417Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.295Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/LICENSE-text.html</loc>
-    <lastmod>2026-11-30T13:29:04.416Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.293Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/record_binaries.html</loc>
-    <lastmod>2026-11-30T13:29:04.416Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.294Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/vignettes/libraries.html</loc>
-    <lastmod>2026-11-30T13:29:04.419Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.299Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/build_library.html</loc>
-    <lastmod>2026-11-30T13:29:04.418Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.298Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/authors.html</loc>
-    <lastmod>2026-11-30T13:29:04.418Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.297Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/jlbind_sitrep.html</loc>
-    <lastmod>2026-11-30T13:29:04.418Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.297Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/use_jlbind_ci.html</loc>
-    <lastmod>2026-11-30T13:29:04.419Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.298Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/LICENSE.html</loc>
-    <lastmod>2026-11-30T13:29:04.418Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.297Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/remove_library.html</loc>
-    <lastmod>2026-11-30T13:29:04.418Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.298Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/vignettes/technical-details.html</loc>
-    <lastmod>2026-11-30T13:29:04.421Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.301Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/index.html</loc>
-    <lastmod>2026-11-30T13:29:04.421Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.301Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/CONTRIBUTING.html</loc>
-    <lastmod>2026-11-30T13:29:04.420Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.300Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/object_count.html</loc>
-    <lastmod>2026-11-30T13:29:04.421Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.301Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/reference/use_jlbind.html</loc>
-    <lastmod>2026-11-30T13:29:04.421Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.301Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/NEWS.html</loc>
-    <lastmod>2026-11-30T13:29:04.420Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.300Z</lastmod>
   </url>
   <url xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <loc>https://bjarkehautop.github.io/jlbind/vignettes/articles/jlbind-reference.html</loc>
-    <lastmod>2026-11-30T13:29:04.421Z</lastmod>
+    <lastmod>2026-11-30T13:47:23.302Z</lastmod>
   </url>
 </urlset>

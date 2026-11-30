@@ -79,7 +79,7 @@ A bundle holds the runtime libraries Julia declares it needs, and those of the s
 
 ### Removing more by hand
 
-To get the last rows, delete `jlbind-bundle/share`, and everything in `jlbind-bundle/lib` and `jlbind-bundle/lib/julia` except `libjulia`, `libjulia-internal`, `libunwind`, `libz`, `libzstd`, `libatomic`, `libgcc_s`, `libopenlibm`, and `libpcre2-8`, `libgmp` and `libmpfr`, which Julia opens by name after it starts (for any `Regex`, and for `BigInt` and `BigFloat`). In a private library, under `tools::R_user_dir("jlbind", "cache")`, the names of `libjulia` and `libjulia-internal` start with the library’s salt, such as `jl0f5ce2_`.
+To get the last rows, delete `jlbind-bundle/share`, and everything in `jlbind-bundle/lib` and `jlbind-bundle/lib/julia` except `libjulia`, `libjulia-internal`, `libunwind`, `libz`, `libzstd`, `libatomic`, `libgcc_s`, `libopenlibm`, `libpcre2-8`, `libgmp` and `libmpfr`. In a private library, under `tools::R_user_dir("jlbind", "cache")`, the names of `libjulia` and `libjulia-internal` start with the library’s salt, such as `jl0f5ce2_`.
 
 Then run `strip` on the library itself (`jlbind.so` or `jlbind.dylib`) on Linux and macOS, and on the DLLs in `jlbind-bundle` on Windows, most of whose size is debug info. Strip only those: a stripped Linux runtime crashes R, and a stripped `jlbind.dll` no longer loads. For a pre-built library, `build_binary()` does this stripping for you.
 
@@ -93,13 +93,23 @@ A client can offer pre-built libraries that users install with `install_library(
 jlbind::use_jlbind_binaries()
 ```
 
-This writes `.github/workflows/binaries.yaml`. For a release, run it by hand (`gh workflow run binaries.yaml`): on Linux, macOS and Windows, it builds the library with `build_binary()` and attaches it to a draft GitHub release. Then run
+This writes `.github/workflows/binaries.yaml`, which you can edit. To make a release:
 
-``` r
-jlbind::record_binaries()
-```
+1.  Set `Version` in `DESCRIPTION` to the version to release, commit and push.
 
-which downloads the libraries and writes their URLs and SHA-256 hashes to `inst/jlbind/binaries` in your package. Commit that file and publish the release on that commit. Users’ downloads are checked against these hashes, so they come from the package rather than the download site.
+2.  Run `gh workflow run binaries.yaml`. On Linux, macOS and Windows, it builds and tests the library with `build_binary()`, and attaches them to a draft release `v<version>`.
+
+3.  Run `jlbind::record_binaries()`, which writes the libraries’ URLs and SHA-256 hashes to `inst/jlbind/binaries`. Commit and push it.
+
+4.  Publish the release on that commit:
+
+    ``` sh
+    gh release edit v<version> --draft=false --target main
+    ```
+
+5.  Bump to a development version.
+
+Users’ downloads are checked against the hashes, so they come from the package rather than the download site. A development version lists only the last release’s libraries, so tell users to install a release (`pak::pak("owner/mypkg@*release")`) before downloading.
 
 The workflow also gives each library a [build provenance attestation](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations), so anyone can check that a library was built by the workflow, and from which commit, rather than uploaded by hand:
 
@@ -109,10 +119,6 @@ gh attestation verify mypkg_0.1.0_Linux-x86_64.tar.gz --repo owner/mypkg
 
 `install_library()` doesn’t check attestations; the hashes already decide which library it accepts. A private repository needs GitHub Enterprise Cloud for attestations; otherwise remove the `actions/attest` step.
 
-`build_binary()` builds a [private library](libraries.llms.md#private-libraries) for any CPU, runs the package’s tests against it without Julia, and archives it. Its default `cpu_target = "sysimage"` compiles for the same CPUs as Julia’s own system image, so it runs on any CPU and keeps the vector instructions of newer ones. If your package’s code isn’t numeric, such as graph algorithms, `cpu_target = "generic"` gives a smaller library at about the same speed (see the [CPU target](#cpu-target) table):
+`build_binary()` builds a [private library](libraries.llms.md#private-libraries) for any CPU, runs the package’s tests against it without Julia, and archives it. Its default `cpu_target = "sysimage"` compiles for the same CPUs as Julia’s own system image, so it runs on any CPU and keeps the vector instructions of newer ones. If your package’s code isn’t numeric, such as graph algorithms, `cpu_target = "generic"` gives a smaller library at about the same speed (see the [CPU target](#cpu-target) table); add it to the workflow’s `build_binary()` call.
 
-``` r
-jlbind::build_binary(cpu_target = "generic")
-```
-
-To [remove what it doesn’t use](#removing-more-by-hand), add `tools/prune-binary.R`, whose value is a function of the library’s directory; the tests catch anything removed that is needed. On Windows, the workflow builds with the unreleased JuliaC of [JuliaC.jl#151](https://github.com/JuliaLang/JuliaC.jl/pull/151) (`JLBIND_JULIAC`), which can give a library a private runtime there.
+To [remove what it doesn’t use](#removing-more-by-hand), add `tools/prune-binary.R`, a script that ends in a function `function(dir)`, which deletes files from the library’s directory `dir`. On Windows, the workflow builds with the unreleased JuliaC of [JuliaC.jl#151](https://github.com/JuliaLang/JuliaC.jl/pull/151) (`JLBIND_JULIAC`), which can give a library a private runtime there.

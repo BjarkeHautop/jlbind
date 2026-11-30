@@ -25,7 +25,7 @@ build_binary(
 |----|----|
 | `path` | Path to the package sources. |
 | `out` | Directory to write the archive to. |
-| `prune` | `NULL`, a function that removes files from the library’s directory, or the path to an R script whose value is one. |
+| `prune` | `NULL`, a function `function(dir)` that deletes files from the library’s directory `dir`, or the path to an R script that ends in one. |
 | `check` | If `TRUE`, run the package’s tests against the library first. |
 | `cpu_target` | The CPUs to compile for, as Julia’s `--cpu-target`. `"sysimage"`, JuliaC’s default, compiles for the same CPUs as Julia’s own system image: it runs on any CPU and keeps numeric code fast on newer ones. `"generic"` gives a smaller library, but slower numeric code. See `vignette("build-options", "jlbind")`. |
 | `julia` | Path to the `julia` executable. By default, the `JULIA` environment variable, or `julia` on the `PATH`. |
