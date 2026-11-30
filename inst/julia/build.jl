@@ -1,47 +1,28 @@
 # Compile the binding packages of jlbind's clients into one shared library.
 #
-#     julia --startup-file=no build.jl <output directory> [options] <binding package>...
+#     julia --startup-file=no build.jl <output dir> [options] <binding package>...
 #
-# Run by the R package's build_library() (from the installed jlbind's `julia`
-# directory), so the library is built by, and links against, the user's own
-# Julia. Each <binding package> is the directory of a client's binding package
-# (its Project.toml and src/). The library, `jlbind.so` (`.dylib`, `.dll`),
-# exports the `@rcall` entrypoints of every one of them, plus JLBind's own.
+# Run by build_library(). Dependencies start from the first client's
+# Manifest.toml (the versions its release was tested with); a client whose
+# [compat] conflicts with earlier ones is left out and listed in
+# <output dir>/conflicts.
 #
-# A release of a client is tested with the dependency versions in its shipped
-# Manifest.toml, so the build starts from the first client's manifest and adds
-# the others keeping as many versions as their compat bounds allow, then says
-# which versions differ from a client's manifest. A client whose [compat]
-# bounds conflict with those of the clients before it is left out, and listed
-# in <output directory>/conflicts with the clients it conflicts with. `--update`
-# instead ignores the manifests and resolves from the [compat] bounds alone
-# (build_library(versions = "compat")). `--develop=<dir>` (repeatable)
-# uses the Julia package in <dir>, e.g. a local checkout of a dependency,
-# instead of its registered release. `--no-trim` compiles without `--trim`,
-# for clients whose code relies on dynamic dispatch. `--cpu-target=<target>`
-# sets the CPUs to compile for (Julia's `--cpu-target`); without it, JuliaC's
-# default, the targets of Julia's system image, which multiplies the code by
-# compiling it once for each. `--julia-arg=<option>` (repeatable) passes
-# <option> to the Julia that compiles the library, after jlbind's own.
-# `--bundle` copies the Julia runtime into <output directory>/jlbind-bundle, so
-# the library runs without Julia installed and the directory can be moved.
-# `--privatize=<salt>` also gives the bundled runtime private symbol names
-# derived from <salt> (`[A-Za-z_][A-Za-z0-9_]*`, at most 8 characters), so the
-# library can share a process with other Julia libraries; it implies
-# `--bundle`. Each library in a process needs its own salt. `--juliac=<spec>`
-# compiles with the JuliaC at <spec> instead of its registered 0.3 release: a
-# local directory, or a git URL with an optional `#<rev>`, as for a pull request
-# not yet released (such as Windows support for `--privatize`).
+#   --update            resolve from [compat] alone, ignoring manifests
+#   --develop=<dir>     use the package in <dir> (repeatable)
+#   --no-trim           compile without --trim
+#   --cpu-target=<t>    Julia's --cpu-target (default: the system image's)
+#   --julia-arg=<opt>   pass <opt> to the compiling Julia (repeatable)
+#   --bundle            copy the Julia runtime into <output dir>/jlbind-bundle
+#   --privatize=<salt>  also rename the runtime's symbols; implies --bundle
+#                       (salt: [A-Za-z_][A-Za-z0-9_]*, at most 8 characters)
+#   --juliac=<spec>     JuliaC directory or git URL[#rev] instead of 0.3
 
 import Libdl
 import Pkg
 import TOML
 
-# R on Windows starts programs through their 8.3 short path (`JULIA~1`), which
-# the loaded libjulia keeps. JuliaC places bundled libraries by their path
-# relative to libjulia's directory, so with the long paths Julia lists them by,
-# they would all land in `bin/julia`, where neither the loader nor `--privatize`
-# finds them. Run again through the long path (`Sys.BINDIR`), once.
+# R on Windows starts Julia through its 8.3 short path (`JULIA~1`), which makes
+# JuliaC put bundled libraries in the wrong directory. Rerun via the long path.
 if Sys.iswindows() &&
    !haskey(ENV, "JLBIND_LONG_PATH") &&
    dirname(Libdl.dlpath("libjulia")) != Sys.BINDIR
@@ -49,11 +30,8 @@ if Sys.iswindows() &&
     exit(something(run(ignorestatus(addenv(cmd, "JLBIND_LONG_PATH" => "1"))).exitcode, 1))
 end
 
-# Pkg's output is captured and shown only if it fails other than by
-# conflicting [compat] bounds, which choose_clients() reports itself, so a
-# build prints its own progress and that of precompiling and compiling.
-# Precompiling waits until the dependencies are resolved, rather than running
-# for each attempt.
+# Show Pkg's output only on failure; choose_clients() reports [compat]
+# conflicts itself. Precompile once, after resolving.
 ENV["JULIA_PKG_PRECOMPILE_AUTO"] = "0"
 function quietly(f)
     io = IOBuffer()
@@ -87,9 +65,7 @@ end
 isempty(SOURCES) && error("No binding packages to build.")
 mkpath(OUT)
 
-# Everything is built from a scratch copy, so nothing is ever written into an
-# installed package or the user's projects. The copies are made writable,
-# since an installed package's files may not be.
+# Build from writable scratch copies, never in installed packages.
 function copy_writable(src, dst)
     cp(src, dst)
     for (root, dirs, files) in walkdir(dst), f in [dirs; files]
@@ -124,8 +100,7 @@ for src in SOURCES
     dst = joinpath(WORK, "clients", name)
     mkpath(dirname(dst))
     copy_writable(src, dst)
-    # A developer's manifest, or [sources], records where they had JLBind;
-    # the copy here is developed instead.
+    # Use the JLBind copy here, not the one a manifest or [sources] points to.
     rm(joinpath(dst, "Manifest.toml"); force = true)
     sources = get(project, "sources", Dict())
     if haskey(sources, "JLBind")
@@ -139,10 +114,8 @@ end
 const IMAGE = joinpath(WORK, "JLBindImage")
 const SKIPPED = Set([JLBIND_UUID; [c.uuid for c in clients]])
 
-# Sets up the image, a package that loads every binding package in `cs`
-# (juliac exports the `@ccallable`s of every package in the image, not only
-# its own), with its dependencies seeded from `base`'s manifest, if any,
-# without the packages developed here.
+# The image package imports every binding package in `cs` (juliac exports the
+# `@ccallable`s of all of them), seeded from `base`'s manifest.
 function write_image(cs, base)
     rm(IMAGE; recursive = true, force = true)
     mkpath(joinpath(IMAGE, "src"))
@@ -182,10 +155,8 @@ end
     end
 end
 
-# Resolves the dependencies of the binding packages in `cs` into the image,
-# starting from the first manifest among them; returns the client whose
-# manifest was used, or `nothing`. Throws a `Pkg.Resolve.ResolverError` if
-# their [compat] bounds conflict.
+# Resolve `cs` from the first manifest among them and return its client (or
+# `nothing`). Throws a `Pkg.Resolve.ResolverError` on conflicting [compat].
 function resolve(cs)
     base = UPDATE ? nothing : findfirst(c -> c.manifest !== nothing, cs)
     base = base === nothing ? nothing : cs[base]
@@ -197,15 +168,12 @@ function resolve(cs)
         [Pkg.PackageSpec(path = d) for d in DEVELOP]
     ]
     try
-        # Keeps the manifest's versions where the compat bounds allow it.
         quietly() do io
             Pkg.develop(specs; io)
             Pkg.instantiate(; io)
         end
     catch e
-        # A manifest resolved with another Julia version can fail to
-        # instantiate (e.g. on different standard library versions), so fall
-        # back to resolving from the compat bounds rather than not building.
+        # E.g. a manifest from another Julia version; fall back to [compat].
         base === nothing && rethrow()
         @warn "Could not use the Manifest.toml of $(base.name); resolving " *
               "from the binding packages' [compat] bounds instead." exception = e
@@ -227,11 +195,9 @@ resolves(cs) =
         false
     end
 
-# There is one environment, so one version of each dependency. If the clients'
-# bounds conflict, they are added in order and a client that conflicts with
-# those before it is left out, rather than failing the build for all of them.
-# `excluded` maps a left-out client to the kept clients it conflicts with
-# (none if it cannot be resolved even on its own).
+# One environment means one version of each dependency, so add clients in
+# order and leave out any that conflicts with those before it. `excluded` maps
+# each to the clients it conflicts with (none if it can't resolve alone).
 function choose_clients(clients)
     resolves(clients) && return clients, Dict{String,Vector{String}}()
     kept = Client[]
@@ -303,12 +269,9 @@ end
 
 using JuliaC
 
-# The CLI's `--output-lib --trim=safe --compile-ccallable` (without `--trim`
-# for `--no-trim`), plus `set_threads.c`, which the CLI cannot add. `-g0`
-# leaves out debug info, most of the library's size (31 of 52 MB for one
-# client on Julia 1.13); errors are returned as messages without backtraces,
-# so nothing uses it. Julia takes the last of repeated options, so
-# `--julia-arg`s override it.
+# A recipe rather than the CLI, to add `set_threads.c`. `-g0` drops debug info
+# (most of the library's size), which nothing uses; `--julia-arg`s come later,
+# so they override it.
 image = JuliaC.ImageRecipe(;
     output_type = "--output-lib",
     file = joinpath(IMAGE, "src", "JLBindImage.jl"),
@@ -321,19 +284,13 @@ image = JuliaC.ImageRecipe(;
 )
 JuliaC.compile_products(image)
 
-# A bundle keeps the runtime in its own directory, so a rebuild can replace it
-# without touching anything else in <output directory>. The library stays at
-# the top, where the R package looks for it and its metadata, so it finds the
-# runtime through a relative RUNPATH. Windows has none: the R package puts the
-# bundle's `bin` on the DLL search path before loading.
+# The library stays at the top and finds the bundled runtime through a relative
+# RUNPATH (on Windows, R puts the bundle's `bin` on the DLL search path).
 const BUNDLE_DIR = joinpath(OUT, "jlbind-bundle")
 
-# JuliaC bundles the libraries of every standard library in the system image of
-# the Julia compiling the library, such as OpenBLAS (36 MB), whether or not the
-# compiled image uses them. This removes the libraries of the standard libraries
-# outside the image's environment (PackageCompiler's `filter_stdlibs`), keeping
-# those the Julia runtime declares it needs. Needs Julia >= 1.14, which declares
-# them; with Julia 1.13 the bundle is left whole.
+# JuliaC bundles the libraries of every stdlib in the system image (e.g.
+# OpenBLAS, 36 MB); remove those of stdlibs the image doesn't use, keeping what
+# the runtime needs. Needs Julia >= 1.14.
 function prune_bundle(dir, image)
     JuliaC._JULIA_DECLARES_RUNTIME_LIBRARIES || return
     PC = JuliaC.PackageCompiler
@@ -377,9 +334,7 @@ if BUNDLE
     )
     prune_bundle(BUNDLE_DIR, image)
     if Sys.iswindows() && PRIVATIZE !== nothing
-        # A private runtime on Windows is resolved through a manifest in the
-        # library, from the library's own directory, so the library stays with
-        # its DLLs: the bundle's DLLs are moved up next to it, at the top.
+        # A private runtime on Windows is found next to the library.
         bin = joinpath(BUNDLE_DIR, "bin")
         for f in readdir(bin)
             p = joinpath(bin, f)
@@ -388,13 +343,10 @@ if BUNDLE
                 mv(p, joinpath(OUT, f); force = true)
         end
     end
-    # (On Windows with a private runtime, the library came up with them.)
     ispath(link.outname) &&
         mv(link.outname, joinpath(OUT, basename(link.outname)); force = true)
     rm(joinpath(OUT, "julia_bindir"); force = true)
 else
-    # Record where the Julia runtime the library links against lives. A Windows
-    # DLL has no RUNPATH, so the R package puts it on the DLL search path before
-    # loading; on every platform, jlbind_sitrep() checks that it still exists.
+    # For R to find the runtime on Windows, and for jlbind_sitrep().
     write(joinpath(OUT, "julia_bindir"), Sys.BINDIR)
 end

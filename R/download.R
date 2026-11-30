@@ -1,7 +1,5 @@
-# Pre-built libraries. A client can offer private libraries its authors built
-# for some platforms, listed in the file `jlbind/binaries` of the installed
-# package (`inst/jlbind/binaries` in its sources): a DCF file with a record
-# per platform,
+# Pre-built libraries, listed in a client's `inst/jlbind/binaries`, a DCF file
+# with a record per platform:
 #
 #   Version: 0.1.0        (of the package it was built from)
 #   OS: Linux             (Sys.info()[["sysname"]])
@@ -9,11 +7,8 @@
 #   URL: https://...      (a .tar.gz of the directory build_library() wrote)
 #   SHA256: <64 hex digits>
 #
-# install_library(method = "download") downloads the one for this platform,
-# checks it against the SHA-256 hash the package ships, and installs it where
-# install_library() would build it: as the client's private library. The file
-# is not in the binding package, whose files are hashed into the library's
-# record, so that the hashes can be added after the libraries are built.
+# It lives outside the binding package so its hashes can be added after the
+# build without changing .binding_hash().
 
 # The platform pre-built libraries are chosen by, as in `jlbind/binaries`.
 .platform <- function() {

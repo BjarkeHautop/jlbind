@@ -1,11 +1,6 @@
-# The process holds one shared Julia runtime, running one compiled library,
-# so that library is loaded once, the first time a client binds to it, and
-# every client binds its routines to it. A client can instead have a library
-# of its own with a private copy of the Julia runtime (install_library(private
-# = ), build_library(private = TRUE)), which loads alongside the shared one.
-#
-# The state of a library is an environment: `.state` itself for the shared
-# library, and one in `.state$private`, by path, for each private library.
+# The shared library loads once, when the first client binds; private
+# libraries load alongside it. Each library's state is an environment:
+# `.state` for the shared one, `.state$private[[path]]` for private ones.
 #
 # $dll        the loaded library's DLLInfo, NULL until loaded
 # $path       where the library was looked for
@@ -107,11 +102,8 @@
   if (file.exists(path)) path
 }
 
-# Rebuilds the library build_library() wrote into the sources of `pkg` if it
-# is out of date with them, as when the binding package changed since. It
-# rebuilds only before a library has loaded, as one cannot be replaced in a
-# running process, and only a library built from `pkg` alone, as the sources
-# of any others are not recorded; otherwise it warns.
+# Rebuilds a stale `.jlbind/` library in the sources of `pkg`. Only before a
+# library has loaded and only one built from `pkg` alone; otherwise warns.
 .refresh_dev_library <- function(pkg) {
   if (nzchar(Sys.getenv("JLBIND_LIBRARY", unset = ""))) {
     return(invisible(NULL))
@@ -196,12 +188,9 @@
   invisible(NULL)
 }
 
-# Why a library built by build_library() from `built`, as `build`, leaving
-# out `excluded` (.read_clients(), .read_build(), .read_excluded()) is out of
-# date with the client sources in `src`: a character vector, empty if it is
-# up to date or records nothing to compare. Unlike .stale_reasons(), local
-# checkouts and other clients are no reason, and the Julia version is not
-# checked, as that means running Julia.
+# Why a `.jlbind/` library is out of date with the client sources in `src`.
+# Unlike .stale_reasons(), skips local checkouts, other clients and the Julia
+# version (which would mean running Julia).
 .dev_stale_reasons <- function(src, built, build, excluded) {
   if (is.null(built) || is.null(build)) {
     return(character())
@@ -363,15 +352,9 @@
   }
 }
 
-# On Windows the library has no RUNPATH, so the directory of the Julia
-# runtime it links against (recorded by build.jl next to it, or in its bundle)
-# is put on the PATH, where Windows finds libjulia.dll and its dependencies.
-# It stays there for the session: Julia opens some runtime libraries later,
-# by file name only (PCRE2 at startup and for any Regex, GMP, MPFR), and
-# Windows looks for those next to R.exe and on the PATH, not next to
-# libjulia. It goes first, so another program's copy (Git's or Rtools'
-# ucrt64/bin has a libpcre2-8-0.dll) is not loaded instead. JuliaCall does the
-# same.
+# Windows DLLs have no RUNPATH, so put the Julia runtime's directory first on
+# the PATH for the session: Julia opens PCRE2, GMP and MPFR later by name, and
+# Rtools/Git ship their own libpcre2.
 .add_julia_bindir <- function(path, windows = .Platform$OS.type == "windows") {
   if (!windows) {
     return(invisible(NULL))
@@ -489,12 +472,9 @@ bind_client <- function(pkg) {
   paste0("jlbind", nchar(module, type = "bytes"), "_", module, "_", entries)
 }
 
-# Puts the entrypoints of `pkg` into its `.jlbind` environment, along with
-# `.call`, jlbind's routine that calls them (src/call.c). They are looked up
-# in the library `dll`, or are null with `dll` NULL. The routine is stored as
-# its address, as R CMD check reports a client's call to the NativeSymbolInfo
-# of another package. `.call` cannot be an entrypoint's name, which is a C
-# identifier.
+# Fills the client's `.jlbind` with its entrypoints (null with `dll` NULL) and
+# `.call`, stored as a bare address since R CMD check flags a client's use of
+# another package's NativeSymbolInfo.
 .set_entries <- function(ns, pkg, dll) {
   entries <- ns$.jlbind_entries
   found <- .dll_entries(dll, .entry_symbols(ns$.jlbind_module, entries), pkg)

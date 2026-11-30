@@ -365,11 +365,8 @@ update_entrypoints <- function(path = ".") {
   }
 }
 
-# The `@rcall` declarations in Julia source `src`: a data frame of each
-# entrypoint's name, number of arguments, the formals and arguments of its
-# R wrapper (e.g. "x, by = NULL" and "x, by"), whether the wrapper returns
-# invisibly (the return type is `Nothing`), and the roxygen comments above the
-# declaration.
+# The `@rcall` declarations in `src`, one row each: name, arity, wrapper
+# formals and arguments, invisibility (returns `Nothing`) and roxygen.
 .find_rcalls <- function(src, file = "<text>") {
   code <- .julia_code(src)
   pattern <- "@rcall[ \t]+([A-Za-z_][A-Za-z0-9_!]*)[ \t]*\\("

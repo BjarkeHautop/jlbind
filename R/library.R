@@ -1018,11 +1018,8 @@ build_library <- function(
   as.list(build)
 }
 
-# Was the library in `dir` built for this jlbind's interface and Julia version
-# `julia`, for `cpu_target`, with `julia_args`, as a bundle or not (`bundle`),
-# with the private runtime salt `private` ("" for none), from exactly these
-# versions of these clients, with the same binding package files (counting
-# the clients it left out), and with no local checkouts?
+# Was the library in `dir` built with exactly these options and clients (same
+# versions and binding package files), and no local checkouts?
 .up_to_date <- function(
   dir,
   clients,
@@ -1074,11 +1071,8 @@ build_library <- function(
   )
 }
 
-# Why a library built as `build` (.read_build()) is out of date regardless of
-# its clients, for Julia version `julia`, `cpu_target`, `julia_args`,
-# `bundle` and private runtime salt `private` (each skipped if NA or NULL). A
-# bundle doesn't use the installed Julia, so another version of it is no
-# reason.
+# Why a library built as `build` is out of date, apart from its clients. Options
+# that are NA or NULL are skipped; a bundle ignores the Julia version.
 .build_reasons <- function(
   build,
   julia,
@@ -1171,12 +1165,8 @@ build_library <- function(
   paste0("built for another CPU (", build$CPU, ", not ", cpu, ")")
 }
 
-# How a library built from `built` and leaving out `excluded`
-# (.read_clients(), .read_excluded()) stands for each of `clients` (a
-# .client_table()), and for each package it was built for that is not one of
-# them: a data frame with package, version (installed), built (the version the
-# library has) and status: "ok", "left out", "not in the library", "built for
-# version <v>", "Julia code changed" or "not installed".
+# A data frame (package, version, built, status) of how the library stands for
+# each of `clients` and each other package it was built for.
 .client_status <- function(clients, built, excluded) {
   col <- function(df, name) {
     if (is.null(df[[name]])) rep(NA_character_, NROW(df)) else df[[name]]

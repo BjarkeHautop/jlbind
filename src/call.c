@@ -1,17 +1,11 @@
 /*
- * How a client calls the compiled Julia library. A client's generated R
- * wrappers call
+ * Client wrappers call
  *
  *     .External(.jlbind$.call, .jlbind$<name>, <arguments>)
  *
- * where `.jlbind$.call` is jlbind_call() below and `.jlbind$<name>` is an
- * entry made by jlbind_entries() when jlbind::bind_client() binds the client:
- * an external pointer to the library's `jlbind<n>_<module>_<name>` (see
- * .entry_symbols() in R/runtime.R), or a null one while the client is not
- * bound. Its tag is the client's name, for the error when it is not bound.
- *
- * Every entrypoint (see `@rcall` in JLBind) has the signature
- * `SEXP f(SEXP *args, int n)`, and checks `n` itself.
+ * with `.call` = jlbind_call() and `<name>` an external pointer to an
+ * entrypoint `SEXP f(SEXP *args, int n)` (null while unbound; tagged with
+ * the client's name).
  *
  * Changing how libraries are called? Bump `.library_abi` in R/runtime.R.
  */
@@ -37,12 +31,9 @@ static DL_FUNC find_symbol(void *dll, const char *name)
 #endif
 }
 
-/* Entries for the client `package`: the library symbols `symbols` (a
- * character vector), looked up in the library whose DLL handle is `handle`
- * (the `handle` of its DLLInfo), as external pointers. With `handle` NULL,
- * for a client that is not bound, they are null. The symbols are looked up
- * through the handle, since every library loaded has the DLL name `jlbind`,
- * under which R_FindSymbol() searches only one. */
+/* External pointers to `symbols` in the library `handle` (null if NULL).
+ * Looked up by handle since every library is named `jlbind`, and
+ * R_FindSymbol() would search only one. */
 SEXP jlbind_entries(SEXP handle, SEXP symbols, SEXP package)
 {
     void *dll = Rf_isNull(handle) ? NULL : R_ExternalPtrAddr(handle);

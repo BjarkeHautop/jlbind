@@ -146,12 +146,8 @@ function _tag()
     return _TAG[]
 end
 
-# The runtime that made a reference, as the pointer's protected value: a symbol
-# naming this runtime, unique in the process. Each library with a private Julia
-# runtime has its own registry, whose handles mean nothing to another, so a
-# reference from another runtime is rejected rather than looked up here. The
-# tag stays the same for all of them, as a reference that was saved and loaded
-# again has no object yet, and any runtime rebuilds it from its state.
+# A symbol unique to this runtime, stored as each reference's protected value
+# so references from another (private) runtime's registry are rejected.
 const _RUNTIME = Ref{SEXP}(C_NULL)
 
 function _runtime()

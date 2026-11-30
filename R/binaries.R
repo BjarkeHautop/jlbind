@@ -1,8 +1,4 @@
-# The package author's side of pre-built libraries (download.R has the user's
-# side): build_binary() builds, checks and archives the library of a package
-# for this platform, as the workflow use_jlbind_binaries() writes does on each
-# OS, and record_binaries() lists the archives of a GitHub release in the
-# package's inst/jlbind/binaries.
+# The author's side of pre-built libraries (download.R has the user's side).
 
 #' Build a pre-built library for a package
 #'

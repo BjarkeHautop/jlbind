@@ -1,15 +1,9 @@
-# R's C API, called directly: the library is loaded into the R process, so
-# every symbol below resolves against the already-loaded libR (`@R`).
+# R's C API, resolved against the already-loaded libR (`@R`).
 #
-# R signals errors (and warnings, under `options(warn = 2)`) by longjmp, which
-# must never cross Julia frames: Julia's state is left corrupt, and R crashes
-# on the next Julia exception. So R functions that can raise one are only
-# called once their arguments are checked (e.g. `STRING_ELT` on a character
-# vector, `Rf_translateCharUTF8` on a string not in "bytes" encoding,
-# `Rf_mkCharLenCE` on a string without NUL), and never R's coercions
-# (`Rf_asReal` and the like). What is left are allocations, which fail only
-# when R is out of memory. Every other failure is a Julia exception, which
-# `@rcall` returns to R as a `jlbind_error` object, raised there.
+# An R error longjmps across Julia frames and corrupts Julia's state, so only
+# call R functions that can error once their arguments are checked, and never
+# R's coercions (`Rf_asReal` etc.). Raise Julia exceptions instead; `@rcall`
+# returns them as a `jlbind_error`.
 
 """
     SEXP

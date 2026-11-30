@@ -1,8 +1,5 @@
-# Builds libraries from the test clients in tests/clients and calls them from
-# fresh R processes: hellojl (a hello world, for the tests that build a library
-# of one client), convertjl (conversions between R and Julia) and counterjl
-# (Julia objects held by R). Compiling takes a minute or more, so it only runs
-# when JLBIND_TEST_BUILD=true.
+# Builds the clients in tests/clients and calls them from fresh R processes.
+# Slow, so only with JLBIND_TEST_BUILD=true.
 
 test_that("three clients share one compiled library", {
   lib <- shared_library()

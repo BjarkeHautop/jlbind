@@ -1,13 +1,8 @@
 /*
- * What lets a reference to a Julia object (JLBind's `RRef`) be saved. R writes an
- * external pointer as a null pointer, and only an ALTREP vector gets a say in how
- * it is written. So a reference of a type with `JLBind.r_saved_by()` holds this
- * empty vector, which on saving is written as the plain R data from the client
- * package's `.jlbind_saved_state()`, and on loading becomes that data, from which
- * JLBind rebuilds the object on first use.
- *
- * R looks the class up by name when reading a file, loading the package named
- * here, so the class must not be in the library, which may not be available.
+ * An ALTREP class that lets an `RRef` be saved: R writes external pointers as
+ * null, but lets ALTREP vectors serialize themselves. This one is written as
+ * the client's `.jlbind_saved_state()` and rebuilt by JLBind on first use.
+ * It lives here, not in the library, since R must find it when loading.
  *
  * Changing how libraries are called? Bump `.library_abi` in R/runtime.R.
  */

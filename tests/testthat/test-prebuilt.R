@@ -1,9 +1,5 @@
-# Builds a pruned pre-built library of the test client hellojl with
-# build_binary(), as the workflow use_jlbind_binaries() writes does, then
-# installs it with install_library(method = "download") and calls it without
-# Julia. It compiles a library, so it only runs when JLBIND_TEST_BINARY=true
-# (the prebuilt.yaml workflow, run by hand, does so on Linux, macOS and
-# Windows).
+# Builds a pre-built hellojl, installs it by download and calls it without
+# Julia. Only with JLBIND_TEST_BINARY=true (the prebuilt.yaml workflow).
 
 test_that("a pruned pre-built library is downloaded and runs without Julia", {
   julia <- skip_unless_build("JLBIND_TEST_BINARY")

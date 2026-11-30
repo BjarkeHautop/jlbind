@@ -1,9 +1,6 @@
-# A client package declares itself with the DESCRIPTION field `Config/jlbind`,
-# whose value is the directory of its binding package (a Julia package),
-# relative to the installed package (`inst/` in the sources), conventionally
-# `julia`. A client whose Julia code cannot be compiled with `--trim=safe`
-# sets `Config/jlbind/trim: false`, which turns trimming off for the whole
-# library, since all clients are compiled into one.
+# `Config/jlbind`: the binding package's directory in the installed client
+# (usually `julia`). `Config/jlbind/trim: false` turns off trimming for the
+# whole library.
 .field <- "Config/jlbind"
 .trim_field <- "Config/jlbind/trim"
 
