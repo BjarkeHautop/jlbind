@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Get started with jlbind – jlbind 0.0.0.9000</title>
+<title>Get started with jlbind – jlbind 0.1.0.9000</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e150bc9ec7ea4aa06522935bd5a8ad25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a491920b819315d71cc37a87f41fc149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e150bc9ec7ea4aa06522935bd5a8ad25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -110,13 +110,13 @@ visitors who prefer it, before Quarto reads the stored choice.
     // No localStorage: keep Quarto's light default.
   }
 })();
-</script><meta property="og:title" content="Get started with jlbind – jlbind 0.0.0.9000">
+</script><meta property="og:title" content="Get started with jlbind – jlbind 0.1.0.9000">
 <meta property="og:description" content="Bind R Packages to Compiled Julia Code">
 <meta property="og:image" content="https://bjarkehautop.github.io/jlbind/man/figures/logo.png">
-<meta property="og:site_name" content="jlbind 0.0.0.9000">
+<meta property="og:site_name" content="jlbind 0.1.0.9000">
 <meta property="og:image:height" content="600">
 <meta property="og:image:width" content="520">
-<meta name="twitter:title" content="Get started with jlbind – jlbind 0.0.0.9000">
+<meta name="twitter:title" content="Get started with jlbind – jlbind 0.1.0.9000">
 <meta name="twitter:description" content="Bind R Packages to Compiled Julia Code">
 <meta name="twitter:image" content="https://bjarkehautop.github.io/jlbind/man/figures/logo.png">
 <meta name="twitter:card" content="summary">
@@ -296,7 +296,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">jlbind 0.0.0.9000</span>
+    <span class="navbar-title">jlbind 0.1.0.9000</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -351,6 +351,10 @@ visitors who prefer it, before Quarto reads the stored choice.
   </li>  
     </ul>
 </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../NEWS.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -423,7 +427,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span> <span class="co"># module mypkgBindings</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
-<p><code>@rcall</code> declares a Julia function that R can call, along with its argument and return types. Every argument and the return value need a type: the types decide how values are converted between R and Julia (see <a href="technical-details.html#types">Types</a>). The <a href="articles/jlbind-reference.html">JLBind reference</a> lists everything else <code>JLBind</code> provides.</p>
+<p><code>@rcall</code> declares a Julia function that R can call, along with its argument and return types. Every argument and the return value need a type: the types decide how values are converted between R and Julia (see <a href="technical-details.html#types">Types</a>). The <a href="https://bjarkehautop.github.io/jlbind/vignettes/articles/jlbind-reference.html">JLBind reference</a> lists everything else <code>JLBind</code> provides.</p>
 </section><section id="try-the-example" class="level2"><h2 class="anchored" data-anchor-id="try-the-example">Try the example</h2>
 <p><code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/use_jlbind.html">use_jlbind</a>()</code> has already generated the R function for <code>hello()</code>, so all that’s left is to compile the Julia code and load your package:</p>
 <div class="code-copy-outer-scaffold">
@@ -524,8 +528,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <a href="technical-details.html">Writing bindings</a> covers what you’ll likely need next: the <a href="technical-details.html#types">types</a> R and Julia can exchange, <a href="technical-details.html#julia-objects-in-r">keeping Julia objects in R</a>, <a href="technical-details.html#errors">errors</a>, the <a href="technical-details.html#compilation-constraints-trimming">compilation constraints</a> on your Julia code, and <a href="technical-details.html#development-libraries">development libraries</a>, including how to pin Julia dependency versions.</li>
 <li>
 <a href="using-clients.html">Using packages built on jlbind</a> describes what your users see, including threads, how clients share Julia dependencies, and <a href="libraries.html">what users can do when clients conflict</a>.</li>
-<li>
-<a href="https://github.com/BjarkeHautop/jlbind/tree/main/tests/clients/hellojl"><code>hellojl</code></a> and <a href="https://github.com/BjarkeHautop/jlbind/tree/main/tests/clients/counterjl"><code>counterjl</code></a> are small, complete clients used in jlbind’s tests, and are good examples to learn from.</li>
+<li>The clients used in jlbind’s tests are complete examples and can be used to learn from: <a href="https://github.com/BjarkeHautop/jlbind/tree/main/tests/clients/hellojl"><code>hellojl</code></a> is a hello world, <a href="https://github.com/BjarkeHautop/jlbind/tree/main/tests/clients/convertjl"><code>convertjl</code></a> passes every kind of value between R and Julia, and <a href="https://github.com/BjarkeHautop/jlbind/tree/main/tests/clients/counterjl"><code>counterjl</code></a> keeps Julia objects in R.</li>
 </ul></section><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
@@ -1380,7 +1383,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="at">cpu_target</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">julia_args</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">bundle</span> <span class="at">=</span> <span class="cn">FALSE</span>,
-  <span class="at">private</span> <span class="at">=</span> <span class="cn">NULL</span>
+  <span class="co"># ... 2 more lines</span>
 )</code><span class="quartodown-tip-brief">Build the Julia library</span>
 </div>
 <div data-for="t5">

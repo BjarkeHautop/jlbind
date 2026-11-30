@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Shared, private and separate libraries – jlbind 0.0.0.9000</title>
+<title>Shared, private and separate libraries – jlbind 0.1.0.9000</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e150bc9ec7ea4aa06522935bd5a8ad25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a491920b819315d71cc37a87f41fc149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e150bc9ec7ea4aa06522935bd5a8ad25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -110,13 +110,13 @@ visitors who prefer it, before Quarto reads the stored choice.
     // No localStorage: keep Quarto's light default.
   }
 })();
-</script><meta property="og:title" content="Shared, private and separate libraries – jlbind 0.0.0.9000">
+</script><meta property="og:title" content="Shared, private and separate libraries – jlbind 0.1.0.9000">
 <meta property="og:description" content="Bind R Packages to Compiled Julia Code">
 <meta property="og:image" content="https://bjarkehautop.github.io/jlbind/man/figures/logo.png">
-<meta property="og:site_name" content="jlbind 0.0.0.9000">
+<meta property="og:site_name" content="jlbind 0.1.0.9000">
 <meta property="og:image:height" content="600">
 <meta property="og:image:width" content="520">
-<meta name="twitter:title" content="Shared, private and separate libraries – jlbind 0.0.0.9000">
+<meta name="twitter:title" content="Shared, private and separate libraries – jlbind 0.1.0.9000">
 <meta name="twitter:description" content="Bind R Packages to Compiled Julia Code">
 <meta name="twitter:image" content="https://bjarkehautop.github.io/jlbind/man/figures/logo.png">
 <meta name="twitter:card" content="summary">
@@ -296,7 +296,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">jlbind 0.0.0.9000</span>
+    <span class="navbar-title">jlbind 0.1.0.9000</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -351,6 +351,10 @@ visitors who prefer it, before Quarto reads the stored choice.
   </li>  
     </ul>
 </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../NEWS.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -416,7 +420,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <tr class="odd">
 <td>Disk space overhead</td>
 <td>2 MB</td>
-<td>29 MB or more per private client</td>
+<td>27–60 MB or more per private client</td>
 <td>2 MB per library</td>
 </tr>
 <tr class="even">
@@ -434,12 +438,13 @@ visitors who prefer it, before Quarto reads the stored choice.
 <tr class="even">
 <td>Systems</td>
 <td>All</td>
-<td>Linux, macOS</td>
+<td>All<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
+</td>
 <td>All</td>
 </tr>
 </tbody>
 </table>
-<p>The overhead comes on top of each client’s compiled code, which every layout holds (about 9 MB for CausalStructures.jl; see <a href="build-options.html#bundle-sizes">Bundle sizes</a>). A private library’s copy of the runtime grows with the standard libraries its dependencies use, to 76 MB for CausalStructures.jl, whose dependencies need OpenBLAS. With private or separate libraries, a dependency that several clients share is compiled into each of their libraries. Thus, we recommend you to use the default with shared libraries, unless impossible due to conflicts.</p>
+<p>The overhead comes on top of each client’s compiled code, which every layout holds (about 9 MB for CausalStructures.jl; see <a href="build-options.html#bundle-sizes">Bundle sizes</a>). A private library’s copy of the runtime is larger on Windows (60 MB) than on Linux (27 MB), and grows with the standard libraries its dependencies use: a private library of CausalStructures.jl, whose dependencies need OpenBLAS, is 88 MB on Linux and 116 MB on Windows. With private or separate libraries, a dependency that several clients share is compiled into each of their libraries. Thus, we recommend you to use the default with shared libraries, unless impossible due to conflicts.</p>
 <section id="the-shared-library" class="level2"><h2 class="anchored" data-anchor-id="the-shared-library">The shared library</h2>
 <p><code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a>()</code> stores the shared library under <code>tools::R_user_dir("jlbind", "cache")</code> and rebuilds it whenever a client or the Julia version changes. It uses the runtime of the Julia that built it, so it is small, and all clients share one Julia heap, one set of <a href="using-clients.html#threads">threads</a> and each other’s <a href="technical-details.html#julia-objects-in-r">Julia objects</a>. Each build compiles every client, and a client that conflicts with those before it is left out. To choose which clients to build it from, and in which order to resolve them, name them:</p>
 <div class="code-copy-outer-scaffold">
@@ -447,13 +452,14 @@ visitors who prefer it, before Quarto reads the stored choice.
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </section><section id="private-libraries" class="level2"><h2 class="anchored" data-anchor-id="private-libraries">Private libraries</h2>
-<p>On Linux and macOS<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, a client can get a library of its own:</p>
+<p>A client can get a library of its own:</p>
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a></span>(<span class="at">private =</span> <span class="st">"pkgB"</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>This builds the shared library from the other clients, and a library for <code>pkgB</code> with its dependencies resolved for it alone. The private library has its own copy of the Julia runtime, with its symbols renamed (JuliaC’s <code>--privatize</code>), so it loads alongside the shared library and any other private ones, and <code>pkgB</code> works in the same R session as the clients it conflicts with. Later builds keep it, so <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a>()</code> rebuilds both. To put every client back into the shared library, pass <code>private = character()</code>.</p>
 <p>The runtime copy makes the library a <a href="build-options.html#bundled-runtimes">bundle</a>, so it runs without Julia installed. It takes disk space, and in each session its own memory and <code>JULIA_NUM_THREADS</code> threads. Julia objects that <code>pkgB</code> returns work with the functions of <code>pkgB</code> only.</p>
+<p>A <a href="using-clients.html#pre-built-libraries">pre-built library</a>, installed with <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a>(method = "download")</code>, is a private library too, compiled for any CPU. Later builds leave it alone unless you name its package in <code>packages</code>.</p>
 </section><section id="separate-libraries" class="level2"><h2 class="anchored" data-anchor-id="separate-libraries">Separate libraries</h2>
 <p>Clients used in different R sessions can each have a library, built with <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../reference/build_library.html">build_library</a>()</code>:</p>
 <div class="code-copy-outer-scaffold">
@@ -474,7 +480,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </section><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
-<li id="fn1"><p>JuliaC gives a library a private Julia runtime on Linux and macOS. Windows support is in progress in <a href="https://github.com/JuliaLang/JuliaC.jl/pull/151">JuliaC.jl#151</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Released JuliaC gives a library a private Julia runtime on Linux and macOS. On Windows, that needs the JuliaC of <a href="https://github.com/JuliaLang/JuliaC.jl/pull/151">JuliaC.jl#151</a>, not yet released; to build with it, set <code>JLBIND_JULIAC</code> first: <code>Sys.setenv(JLBIND_JULIAC = "https://github.com/asinghvi17/JuliaC.jl#as/windows-privatize")</code>. Pre-built libraries for Windows are built with it.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></div></main><!-- /main --><style>
 .quartodown-theme-switching * {
   transition: none !important;
@@ -1306,7 +1312,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="at">cpu_target</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">julia_args</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">bundle</span> <span class="at">=</span> <span class="cn">FALSE</span>,
-  <span class="at">private</span> <span class="at">=</span> <span class="cn">NULL</span>
+  <span class="co"># ... 2 more lines</span>
 )</code><span class="quartodown-tip-brief">Build the Julia library</span>
 </div>
 <div data-for="t2">

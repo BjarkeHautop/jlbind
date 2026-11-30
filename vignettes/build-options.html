@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Build options – jlbind 0.0.0.9000</title>
+<title>Build options – jlbind 0.1.0.9000</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e150bc9ec7ea4aa06522935bd5a8ad25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a491920b819315d71cc37a87f41fc149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e150bc9ec7ea4aa06522935bd5a8ad25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -110,13 +110,13 @@ visitors who prefer it, before Quarto reads the stored choice.
     // No localStorage: keep Quarto's light default.
   }
 })();
-</script><meta property="og:title" content="Build options – jlbind 0.0.0.9000">
+</script><meta property="og:title" content="Build options – jlbind 0.1.0.9000">
 <meta property="og:description" content="Bind R Packages to Compiled Julia Code">
 <meta property="og:image" content="https://bjarkehautop.github.io/jlbind/man/figures/logo.png">
-<meta property="og:site_name" content="jlbind 0.0.0.9000">
+<meta property="og:site_name" content="jlbind 0.1.0.9000">
 <meta property="og:image:height" content="600">
 <meta property="og:image:width" content="520">
-<meta name="twitter:title" content="Build options – jlbind 0.0.0.9000">
+<meta name="twitter:title" content="Build options – jlbind 0.1.0.9000">
 <meta name="twitter:description" content="Bind R Packages to Compiled Julia Code">
 <meta name="twitter:image" content="https://bjarkehautop.github.io/jlbind/man/figures/logo.png">
 <meta name="twitter:card" content="summary">
@@ -296,7 +296,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">jlbind 0.0.0.9000</span>
+    <span class="navbar-title">jlbind 0.1.0.9000</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -351,6 +351,10 @@ visitors who prefer it, before Quarto reads the stored choice.
   </li>  
     </ul>
 </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../NEWS.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -376,6 +380,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <li><a href="#removing-more-by-hand" id="toc-removing-more-by-hand" class="nav-link" data-scroll-target="#removing-more-by-hand">Removing more by hand</a></li>
   </ul>
 </li>
+  <li><a href="#offering-pre-built-libraries" id="toc-offering-pre-built-libraries" class="nav-link" data-scroll-target="#offering-pre-built-libraries">Offering pre-built libraries</a></li>
   </ul></nav>
 </div>
 <!-- main -->
@@ -484,8 +489,8 @@ visitors who prefer it, before Quarto reads the stored choice.
 <td style="text-align: right;">1.1×</td>
 </tr>
 <tr class="odd">
-<td>Several targets</td>
-<td>The CPUs you list</td>
+<td><code>"sysimage"</code></td>
+<td>Any CPU</td>
 <td style="text-align: right;">21 MB</td>
 <td style="text-align: right;">1.0–1.1×</td>
 <td style="text-align: right;">1.0–1.1×</td>
@@ -493,7 +498,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 </tr>
 <tr class="even">
 <td><code>"generic;native,clone_all"</code></td>
-<td>This CPU model</td>
+<td>Any CPU</td>
 <td style="text-align: right;">13.7 MB</td>
 <td style="text-align: right;">1×</td>
 <td style="text-align: right;">1×</td>
@@ -502,22 +507,10 @@ visitors who prefer it, before Quarto reads the stored choice.
 </tbody>
 </table>
 <p>Sorting and a scalar ODE solver took about the same time with all of them.</p>
-<p>The several targets measured here are those of Julia’s own system image, which keep numeric code fast across x86-64 CPUs:</p>
-<div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a></span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">cpu_target =</span> <span class="fu">paste</span>(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"generic"</span>,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"sandybridge,-xsaveopt,clone_all"</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"haswell,-rdrnd,base(1)"</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"x86-64-v4,-rdrnd,base(1)"</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sep =</span> <span class="st">";"</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
-<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
-</div>
+<p><code>"sysimage"</code> (JuliaC’s shorthand) compiles for the same CPUs as Julia’s own system image, a generic fallback plus copies for newer CPUs, which keeps numeric code fast across CPUs. On x86-64 that is <code>generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1);x86-64-v4,-rdrnd,base(1)</code>; you can also list CPUs yourself.</p>
 <p>Build options count towards whether the library is up to date, so calling <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a>()</code> without them rebuilds the library with the defaults. To keep a target for every build, set <code>JULIA_CPU_TARGET</code>, for example in your <code>.Renviron</code> file:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">JULIA_CPU_TARGET</span><span class="op">=</span>generic</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">JULIA_CPU_TARGET</span><span class="op">=</span>generic</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 </section><section id="julia-arguments" class="level2"><h2 class="anchored" data-anchor-id="julia-arguments">Julia arguments</h2>
@@ -525,46 +518,94 @@ visitors who prefer it, before Quarto reads the stored choice.
 </section><section id="bundled-runtimes" class="level2"><h2 class="anchored" data-anchor-id="bundled-runtimes">Bundled runtimes</h2>
 <p>A library loads the runtime of the Julia that built it, so that Julia stays installed. With <code>bundle = TRUE</code>, jlbind copies Julia’s runtime next to the library, into <code>jlbind-bundle/</code>, using JuliaC’s <code>--bundle</code>, so that it runs on a computer without Julia:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../reference/build_library.html">build_library</a></span>(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"pkgA"</span>, <span class="st">"pkgB"</span>),</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"~/jlbind/bundle"</span>,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">cpu_target =</span> <span class="st">"generic"</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">bundle =</span> <span class="cn">TRUE</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../reference/build_library.html">build_library</a></span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"pkgA"</span>, <span class="st">"pkgB"</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"~/jlbind/bundle"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">cpu_target =</span> <span class="st">"generic"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">bundle =</span> <span class="cn">TRUE</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>Give the users the whole directory, built on the same operating system and CPU architecture as theirs. Then they set <code>JLBIND_LIBRARY</code> to the library in it before loading the clients.</p>
 <p>A <a href="libraries.html#private-libraries">private library</a> is a bundle too: it has its own copy of the runtime, whose symbols JuliaC renames (<code>--privatize</code>) so that it loads alongside other Julia runtimes. So it also runs without Julia, and takes the same disk space as a bundle.</p>
 <section id="bundle-sizes" class="level3"><h3 class="anchored" data-anchor-id="bundle-sizes">Bundle sizes</h3>
-<p>A bundle holds the runtime libraries Julia declares it needs, and those of the standard libraries in the packages’ Julia environment. With Julia 1.14 or later, jlbind leaves out the libraries JuliaC copies for standard libraries that nothing in the image depends on, such as OpenBLAS (36 MB) when no package depends on <code>LinearAlgebra</code> or <code>OpenBLAS_jll</code>. Any dependency that declares <code>LinearAlgebra</code> keeps OpenBLAS in the bundle, whether or not the compiled code calls BLAS; when it is unused, <a href="#removing-more-by-hand">remove it by hand</a>. These sizes are for the whole directory, with <code>cpu_target = "generic"</code> on the computer above, for CausalStructures.jl (whose dependencies declare <code>LinearAlgebra</code>, while its compiled code runs without BLAS) and for a tiny package:</p>
+<p>A bundle holds the runtime libraries Julia declares it needs, and those of the standard libraries in the packages’ Julia environment. With Julia 1.14 or later, jlbind leaves out the libraries JuliaC copies for standard libraries that nothing in the image depends on, such as OpenBLAS (36–39 MB) when no package depends on <code>LinearAlgebra</code> or <code>OpenBLAS_jll</code>. Any dependency that declares <code>LinearAlgebra</code> keeps OpenBLAS in the bundle, whether or not the compiled code calls BLAS; when it is unused, <a href="#removing-more-by-hand">remove it by hand</a>. These sizes are for the whole directory, with <code>cpu_target = "generic"</code>, for CausalStructures.jl (whose dependencies declare <code>LinearAlgebra</code>, though it never calls BLAS) and for a tiny package:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 29%">
+<col style="width: 7%">
+<col style="width: 21%">
+<col style="width: 7%">
+</colgroup>
 <thead><tr class="header">
 <th>Library</th>
-<th style="text-align: right;">CausalStructures.jl</th>
-<th style="text-align: right;">Tiny package</th>
+<th style="text-align: right;">CausalStructures.jl, Linux</th>
+<th style="text-align: right;">Windows</th>
+<th style="text-align: right;">Tiny package, Linux</th>
+<th style="text-align: right;">Windows</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
 <td>Not bundled (needs Julia)</td>
-<td style="text-align: right;">11 MB</td>
-<td style="text-align: right;">2.0 MB</td>
+<td style="text-align: right;">9.8 MB</td>
+<td style="text-align: right;">9.3 MB</td>
+<td style="text-align: right;">1.9 MB</td>
+<td style="text-align: right;">1.9 MB</td>
 </tr>
 <tr class="even">
 <td>Bundled, or a private library</td>
-<td style="text-align: right;">85 MB</td>
+<td style="text-align: right;">88 MB</td>
+<td style="text-align: right;">116 MB</td>
 <td style="text-align: right;">29 MB</td>
+<td style="text-align: right;">62 MB</td>
 </tr>
 <tr class="odd">
 <td>Bundled and removed by hand</td>
 <td style="text-align: right;">17 MB</td>
-<td style="text-align: right;">8.8 MB</td>
+<td style="text-align: right;">16 MB</td>
+<td style="text-align: right;">9.0 MB</td>
+<td style="text-align: right;">9.1 MB</td>
+</tr>
+<tr class="even">
+<td>The same, archived (<code>.tar.gz</code>)</td>
+<td style="text-align: right;">6.8 MB</td>
+<td style="text-align: right;">5.8 MB</td>
+<td style="text-align: right;">4.4 MB</td>
+<td style="text-align: right;">3.4 MB</td>
 </tr>
 </tbody>
 </table></section><section id="removing-more-by-hand" class="level3"><h3 class="anchored" data-anchor-id="removing-more-by-hand">Removing more by hand</h3>
-<p>To get the last row, delete <code>jlbind-bundle/share</code>, and everything in <code>jlbind-bundle/lib</code> and <code>jlbind-bundle/lib/julia</code> except <code>libjulia</code>, <code>libjulia-internal</code>, <code>libunwind</code>, <code>libz</code>, <code>libzstd</code>, <code>libatomic</code>, <code>libgcc_s</code> and <code>libopenlibm</code>, then run <code>strip</code> on the library. In a private library, under <code>tools::R_user_dir("jlbind", "cache")</code>, the names of <code>libjulia</code> and <code>libjulia-internal</code> start with the library’s salt, such as <code>jl0f5ce2_</code>. A call that needs a removed library gives an error that names it. Test every package after removing anything.</p>
+<p>To get the last rows, delete <code>jlbind-bundle/share</code>, and everything in <code>jlbind-bundle/lib</code> and <code>jlbind-bundle/lib/julia</code> except <code>libjulia</code>, <code>libjulia-internal</code>, <code>libunwind</code>, <code>libz</code>, <code>libzstd</code>, <code>libatomic</code>, <code>libgcc_s</code> and <code>libopenlibm</code>. In a private library, under <code>tools::R_user_dir("jlbind", "cache")</code>, the names of <code>libjulia</code> and <code>libjulia-internal</code> start with the library’s salt, such as <code>jl0f5ce2_</code>.</p>
+<p>Then run <code>strip</code> on the library itself (<code>jlbind.so</code> or <code>jlbind.dylib</code>) on Linux and macOS, and on the DLLs in <code>jlbind-bundle</code> on Windows, most of whose size is debug info. Strip only those: a stripped Linux runtime crashes R, and a stripped <code>jlbind.dll</code> no longer loads. For a pre-built library, <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../reference/build_binary.html">build_binary</a>()</code> does this stripping for you.</p>
+<p>A call that needs a removed library gives an error that names it. Test every package after removing anything: code that calls BLAS, even through another package, also needs <code>libblastrampoline</code>, <code>libopenblas64_</code>, <code>libgfortran</code> and <code>libquadmath</code>.</p>
+</section></section><section id="offering-pre-built-libraries" class="level2"><h2 class="anchored" data-anchor-id="offering-pre-built-libraries">Offering pre-built libraries</h2>
+<p>A client can offer pre-built libraries that users install with <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a>(method = "download")</code>. For a package on GitHub:</p>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../reference/use_jlbind_binaries.html">use_jlbind_binaries</a></span>()</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<p>This writes <code>.github/workflows/binaries.yaml</code>. For a release, run it by hand (<code>gh workflow run binaries.yaml</code>): on Linux, macOS and Windows, it builds the library with <code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../reference/build_binary.html">build_binary</a>()</code> and attaches it to a draft GitHub release. Then run</p>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../reference/record_binaries.html">record_binaries</a></span>()</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<p>which downloads the libraries and writes their URLs and SHA-256 hashes to <code>inst/jlbind/binaries</code> in your package. Commit that file and publish the release on that commit. Users’ downloads are checked against these hashes, so they come from the package rather than the download site.</p>
+<p>The workflow also gives each library a <a href="https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations">build provenance attestation</a>, so anyone can check that a library was built by the workflow, and from which commit, rather than uploaded by hand:</p>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> attestation verify mypkg_0.1.0_Linux-x86_64.tar.gz <span class="at">--repo</span> owner/mypkg</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a>()</code> doesn’t check attestations; the hashes already decide which library it accepts. A private repository needs GitHub Enterprise Cloud for attestations; otherwise remove the <code>actions/attest</code> step.</p>
+<p><code><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../reference/build_binary.html">build_binary</a>()</code> builds a <a href="libraries.html#private-libraries">private library</a> for any CPU, runs the package’s tests against it without Julia, and archives it. Its default <code>cpu_target = "sysimage"</code> compiles for the same CPUs as Julia’s own system image, so it runs on any CPU and keeps the vector instructions of newer ones. If your package’s code isn’t numeric, such as graph algorithms, <code>cpu_target = "generic"</code> gives a smaller library at about the same speed (see the <a href="#cpu-target">CPU target</a> table):</p>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t5" href="../reference/build_binary.html">build_binary</a></span>(<span class="at">cpu_target =</span> <span class="st">"generic"</span>)</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<p>To <a href="#removing-more-by-hand">remove what it doesn’t use</a>, add <code>tools/prune-binary.R</code>, whose value is a function of the library’s directory; the tests catch anything removed that is needed. On Windows, the workflow builds with the unreleased JuliaC of <a href="https://github.com/JuliaLang/JuliaC.jl/pull/151">JuliaC.jl#151</a> (<code>JLBIND_JULIAC</code>), which can give a library a private runtime there.</p>
 
 
-</section></section></main><!-- /main --><style>
+</section></main><!-- /main --><style>
 .quartodown-theme-switching * {
   transition: none !important;
 }
@@ -1395,7 +1436,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="at">cpu_target</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">julia_args</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">bundle</span> <span class="at">=</span> <span class="cn">FALSE</span>,
-  <span class="at">private</span> <span class="at">=</span> <span class="cn">NULL</span>
+  <span class="co"># ... 2 more lines</span>
 )</code><span class="quartodown-tip-brief">Build the Julia library</span>
 </div>
 <div data-for="t2">
@@ -1410,6 +1451,22 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="at">bundle</span> <span class="at">=</span> <span class="cn">FALSE</span>,
   <span class="at">private</span> <span class="at">=</span> <span class="cn">FALSE</span>
 )</code><span class="quartodown-tip-brief">Build a Julia library from specific packages</span>
+</div>
+<div data-for="t3">
+<code class="quartodown-tip-sig"><span class="fu">use_jlbind_binaries</span>(<span class="at">path</span> <span class="at">=</span> <span class="st">"."</span>, <span class="at">overwrite</span> <span class="at">=</span> <span class="cn">FALSE</span>)</code><span class="quartodown-tip-brief">Offer pre-built libraries with GitHub Actions</span>
+</div>
+<div data-for="t4">
+<code class="quartodown-tip-sig"><span class="fu">record_binaries</span>(<span class="at">path</span> <span class="at">=</span> <span class="st">"."</span>, <span class="at">repo</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">tag</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">List the pre-built libraries of a release in a package</span>
+</div>
+<div data-for="t5">
+<code class="quartodown-tip-sig"><span class="fu">build_binary</span>(
+  <span class="at">path</span> <span class="at">=</span> <span class="st">"."</span>,
+  <span class="at">out</span> <span class="at">=</span> <span class="st">"binary"</span>,
+  <span class="at">prune</span> <span class="at">=</span> <span class="cn">NULL</span>,
+  <span class="at">check</span> <span class="at">=</span> <span class="cn">TRUE</span>,
+  <span class="at">cpu_target</span> <span class="at">=</span> <span class="st">"sysimage"</span>,
+  <span class="at">julia</span> <span class="at">=</span> <span class="cn">NULL</span>
+)</code><span class="quartodown-tip-brief">Build a pre-built library for a package</span>
 </div>
 </div>
 </body>

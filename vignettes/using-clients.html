@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Using packages built on jlbind – jlbind 0.0.0.9000</title>
+<title>Using packages built on jlbind – jlbind 0.1.0.9000</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -66,9 +66,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e150bc9ec7ea4aa06522935bd5a8ad25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a491920b819315d71cc37a87f41fc149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e150bc9ec7ea4aa06522935bd5a8ad25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -110,13 +110,13 @@ visitors who prefer it, before Quarto reads the stored choice.
     // No localStorage: keep Quarto's light default.
   }
 })();
-</script><meta property="og:title" content="Using packages built on jlbind – jlbind 0.0.0.9000">
+</script><meta property="og:title" content="Using packages built on jlbind – jlbind 0.1.0.9000">
 <meta property="og:description" content="Bind R Packages to Compiled Julia Code">
 <meta property="og:image" content="https://bjarkehautop.github.io/jlbind/man/figures/logo.png">
-<meta property="og:site_name" content="jlbind 0.0.0.9000">
+<meta property="og:site_name" content="jlbind 0.1.0.9000">
 <meta property="og:image:height" content="600">
 <meta property="og:image:width" content="520">
-<meta name="twitter:title" content="Using packages built on jlbind – jlbind 0.0.0.9000">
+<meta name="twitter:title" content="Using packages built on jlbind – jlbind 0.1.0.9000">
 <meta name="twitter:description" content="Bind R Packages to Compiled Julia Code">
 <meta name="twitter:image" content="https://bjarkehautop.github.io/jlbind/man/figures/logo.png">
 <meta name="twitter:card" content="summary">
@@ -296,7 +296,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">jlbind 0.0.0.9000</span>
+    <span class="navbar-title">jlbind 0.1.0.9000</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -351,6 +351,10 @@ visitors who prefer it, before Quarto reads the stored choice.
   </li>  
     </ul>
 </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../NEWS.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -370,7 +374,8 @@ visitors who prefer it, before Quarto reads the stored choice.
   <li>
 <a href="#using-a-package-built-on-jlbind" id="toc-using-a-package-built-on-jlbind" class="nav-link" data-scroll-target="#using-a-package-built-on-jlbind">Using a package built on jlbind</a>
   <ul class="collapse">
-<li><a href="#if-something-doesnt-work-correctly" id="toc-if-something-doesnt-work-correctly" class="nav-link" data-scroll-target="#if-something-doesnt-work-correctly">If something doesn’t work correctly</a></li>
+<li><a href="#pre-built-libraries" id="toc-pre-built-libraries" class="nav-link" data-scroll-target="#pre-built-libraries">Pre-built libraries</a></li>
+  <li><a href="#if-something-doesnt-work-correctly" id="toc-if-something-doesnt-work-correctly" class="nav-link" data-scroll-target="#if-something-doesnt-work-correctly">If something doesn’t work correctly</a></li>
   <li><a href="#threads" id="toc-threads" class="nav-link" data-scroll-target="#threads">Threads</a></li>
   </ul>
 </li>
@@ -402,7 +407,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <p>Julia runs one runtime per process, with one compiled image, so the clients loaded in an R session (the R packages that use jlbind) share one compiled library. jlbind builds that library for each user, combining the Julia code of all installed clients. When you run <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a>()</code>, jlbind finds the installed clients, compiles their binding packages into one library, and saves it under <code>tools::R_user_dir("jlbind", "cache")</code>. Loading a client loads that library and connects the client to it.</p>
 <p>A client is bound to a library built from the version of that client currently installed. If you update a package without rebuilding the library, its functions report that the library needs to be rebuilt.</p>
 </section><section id="using-a-package-built-on-jlbind" class="level2"><h2 class="anchored" data-anchor-id="using-a-package-built-on-jlbind">Using a package built on jlbind</h2>
-<p>You need <a href="https://julialang.org/install/">Julia</a> 1.13 or later to build the shared library.</p>
+<p>You need <a href="https://julialang.org/install/">Julia</a> 1.13 or later to build the shared library, unless the package offers a <a href="#pre-built-libraries">pre-built library</a>.</p>
 <p>After installing or updating an R package that uses jlbind, run:</p>
 <div class="code-copy-outer-scaffold">
 <div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a></span>()</span></code></pre></div>
@@ -422,35 +427,42 @@ visitors who prefer it, before Quarto reads the stored choice.
 <p>Julia cannot be restarted within an R session. If the old library has already been loaded, rebuilding it on disk does not replace the copy in memory. Restart R to use the new library.</p>
 </div>
 </div>
-<section id="if-something-doesnt-work-correctly" class="level3"><h3 class="anchored" data-anchor-id="if-something-doesnt-work-correctly">If something doesn’t work correctly</h3>
+<section id="pre-built-libraries" class="level3"><h3 class="anchored" data-anchor-id="pre-built-libraries">Pre-built libraries</h3>
+<p>Some packages offer pre-built libraries, so you don’t need Julia:</p>
+<div class="code-copy-outer-scaffold">
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a></span>(<span class="at">method =</span> <span class="st">"download"</span>)</span></code></pre></div>
+<button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
+</div>
+<p>This downloads the library of each package that offers one for your system, checked against a SHA-256 hash that comes with the installed package. Run it again after updating the package. A pre-built library is a <a href="libraries.html#private-libraries">private library</a> compiled for any CPU, so it is larger (20–60 MB) and numeric code can be slower than in one you build. Later builds leave it alone, unless you name its package in <code>packages</code>.</p>
+</section><section id="if-something-doesnt-work-correctly" class="level3"><h3 class="anchored" data-anchor-id="if-something-doesnt-work-correctly">If something doesn’t work correctly</h3>
 <p>If a package that uses jlbind doesn’t work, first check its status:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../reference/is_bound.html">check_bound</a></span>(<span class="st">"somepkg"</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../reference/is_bound.html">check_bound</a></span>(<span class="st">"somepkg"</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>The most common causes are that the shared library hasn’t been built yet, or that the package was updated after the last build. For a full report, run:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../reference/jlbind_sitrep.html">jlbind_sitrep</a></span>()</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t3" href="../reference/jlbind_sitrep.html">jlbind_sitrep</a></span>()</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>It shows the Julia that <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a>()</code> would use (with its version, and whether it came from <code>JULIA</code> or the <code>PATH</code>), the library and what it was built from, each installed package that uses jlbind and whether the library is current for it, and the thread count. It works whether or not a library has loaded, and returns the same information invisibly as a list.</p>
 <p>If the Julia installation used for the build has been removed or replaced, for example by a <code>juliaup</code> update, rebuild the library. <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a>()</code> rebuilds it when the Julia version differs from the one it was built with. If the version is the same, use <code>force = TRUE</code>:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a></span>(<span class="at">force =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>jlbind<span class="sc">::</span><span class="fu"><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a></span>(<span class="at">force =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>You can select the Julia installation to use by setting the <code>JULIA</code> environment variable or by passing <code>julia =</code> to <code><a class="quartodown-tip-ref" data-quartodown-tip="t1" href="../reference/install_library.html">install_library</a>()</code>.</p>
-<p>The library is compiled for the building machine’s CPU, and jlbind won’t load it on another. If one R library is used from computers with different CPUs, see <a href="build-options.html#cpu-target">CPU target</a>.</p>
+<p>The library is compiled for the building machine’s CPU, and may crash R on another; jlbind warns before loading it on another CPU model. If one R library is used from computers with different CPUs, see <a href="build-options.html#cpu-target">CPU target</a>.</p>
 </section><section id="threads" class="level3"><h3 class="anchored" data-anchor-id="threads">Threads</h3>
 <p>Julia runs with one thread by default. To use multiple threads, set <code>JULIA_NUM_THREADS</code> before loading the first package that uses jlbind, for example in your <code>.Renviron</code> file:</p>
 <div class="code-copy-outer-scaffold">
-<div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">JULIA_NUM_THREADS</span><span class="op">=</span>auto <span class="co"># or a number, such as 4</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">JULIA_NUM_THREADS</span><span class="op">=</span>auto <span class="co"># or a number, such as 4</span></span></code></pre></div>
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>The thread count is fixed when the library is loaded, so restart R after changing it. Each <a href="libraries.html#private-libraries">private library</a> starts its own threads, as many as <code>JULIA_NUM_THREADS</code> says.</p>
 </section></section><section id="when-clients-conflict" class="level2"><h2 class="anchored" data-anchor-id="when-clients-conflict">When clients conflict</h2>
 <p>All clients in the shared library use one set of Julia dependencies. By default, the build starts from the versions in the <code>Manifest.toml</code> of the first client that has one, and keeps them for the other clients where their <code>[compat]</code> bounds allow. Pass <code>versions = "compat"</code> to ignore the manifests and let Julia’s resolver choose versions from the clients’ <code>[compat]</code> bounds alone.</p>
-<p>If a client’s <code>[compat]</code> bounds conflict with those of the clients listed before it by <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../reference/jlbind_clients.html">jlbind_clients</a>()</code>, the build leaves it out; <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../reference/is_bound.html">check_bound</a>()</code> says which clients it conflicts with. You can then choose which clients to build the shared library from, give the conflicting client a <a href="libraries.html#private-libraries">private library</a> (Linux and macOS), or build <a href="libraries.html#separate-libraries">separate libraries</a> for separate R sessions. <a href="libraries.html">Shared, private and separate libraries</a> compares these and explains when to use each.</p>
+<p>If a client’s <code>[compat]</code> bounds conflict with those of the clients listed before it by <code><a class="quartodown-tip-ref" data-quartodown-tip="t4" href="../reference/jlbind_clients.html">jlbind_clients</a>()</code>, the build leaves it out; <code><a class="quartodown-tip-ref" data-quartodown-tip="t2" href="../reference/is_bound.html">check_bound</a>()</code> says which clients it conflicts with. You can then choose which clients to build the shared library from, give the conflicting client a <a href="libraries.html#private-libraries">private library</a>, or build <a href="libraries.html#separate-libraries">separate libraries</a> for separate R sessions. <a href="libraries.html">Shared, private and separate libraries</a> compares these and explains when to use each.</p>
 </section><section id="build-options" class="level2"><h2 class="anchored" data-anchor-id="build-options">Build options</h2>
 <p><a href="build-options.html">Build options</a> covers which CPUs to compile for, extra Julia arguments, and bundling the Julia runtime so that a library runs on a computer without Julia.</p>
 
@@ -1286,7 +1298,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <span class="at">cpu_target</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">julia_args</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">bundle</span> <span class="at">=</span> <span class="cn">FALSE</span>,
-  <span class="at">private</span> <span class="at">=</span> <span class="cn">NULL</span>
+  <span class="co"># ... 2 more lines</span>
 )</code><span class="quartodown-tip-brief">Build the Julia library</span>
 </div>
 <div data-for="t2">

@@ -1,0 +1,125 @@
+# jlbind
+
+> Bind R Packages to Compiled Julia Code
+
+## Home
+
+Call Julia code from R without starting a Julia session.
+
+jlbind compiles Julia code into a shared library with [JuliaC.jl](https://github.com/JuliaLang/JuliaC.jl) (by default with `--trim=safe`), and R calls it through R’s official C API. Thus, there is almost no overhead (see [Performance](https://bjarkehautop.github.io/jlbind/vignettes/articles/performance.html)).
+
+### Installation
+
+You can install the stable version of jlbind from CRAN with:
+
+``` r
+install.packages("jlbind")
+```
+
+or the development version of jlbind from GitHub using pak:
+
+``` r
+pak::pak("BjarkeHautop/jlbind")
+```
+
+Building the shared library requires [Julia](https://julialang.org) \>= 1.13.
+
+Julia 1.14 or later is recommended: Julia 1.13 can compile a library that crashes as it loads. This happens when every compiled specialization of a method has a type parameter bounded by a `Union` (`where {T<:Union{...}}`): trimming then overwrites the image’s shared empty `Memory{Any}`. It is fixed in [JuliaLang/julia#63664](https://github.com/JuliaLang/julia/pull/63664).
+
+### Using a package built on jlbind
+
+After installing or updating an R package that uses jlbind, build the shared library:
+
+``` r
+jlbind::install_library()
+```
+
+This compiles the Julia code of every installed package that uses jlbind and may take a few minutes. Run it again whenever you install or update one of them.
+
+See [Using packages built on jlbind](https://bjarkehautop.github.io/jlbind/vignettes/using-clients.html) for threads, troubleshooting and what to do when packages conflict, and [Build options](https://bjarkehautop.github.io/jlbind/vignettes/build-options.html) for CPU targets and libraries for computers without Julia.
+
+### Writing a package that uses jlbind
+
+Set up a package with `jlbind::use_jlbind()`, then declare the Julia functions R can call in the generated binding package under `inst/julia/`:
+
+``` julia
+module MyPkgBindings
+
+using JLBind
+
+greet(name) = "Hello, " * name * "!"
+@rcall greet(name::String)::String
+
+end # module MyPkgBindings
+```
+
+Run `jlbind::update_entrypoints()`, which generates the R function `greet(name)` that calls it.
+
+See [Get started with jlbind](https://bjarkehautop.github.io/jlbind/vignettes/jlbind.html) for a walkthrough, and [Writing bindings](https://bjarkehautop.github.io/jlbind/vignettes/technical-details.html) for types, errors and compilation constraints.
+
+### Packages using jlbind
+
+- [CausalStructures](https://bjarkehautop.github.io/CausalStructures/): causal graphs (DAGs, CPDAGs, PAGs, …) and identification, from [CausalStructures.jl](https://github.com/BjarkeHautop/CausalStructures.jl). Its [binding package](https://github.com/BjarkeHautop/CausalStructures/blob/main/inst/julia/src/csjl.jl) shows some advanced usage, such as:
+  - R holds graphs of an abstract type (`RRef{CausalGraph}`), and each function branches on the concrete class (DAG, PAG, …) with `@narrow`.
+  - Graphs survive `saveRDS()`/`readRDS()` via ALTREP (`r_saved_by` and `r_restore`).
+  - Large results (edge lists, data frames) are built in place through R’s C API.
+
+Using jlbind for your package? Feel free to open a pull request adding it to this list.
+
+### Contributing
+
+Contributions of all kinds are very welcome! The [contributing guide](https://github.com/BjarkeHautop/jlbind/blob/main/.github/CONTRIBUTING.md) covers how to test and document changes, and our policy on using LLMs.
+
+## Articles
+
+- [Get started with jlbind](https://bjarkehautop.github.io/jlbind/vignettes/jlbind.llms.md)
+- [Build options](https://bjarkehautop.github.io/jlbind/vignettes/build-options.llms.md)
+- [Shared, private and separate libraries](https://bjarkehautop.github.io/jlbind/vignettes/libraries.llms.md)
+- [Writing bindings](https://bjarkehautop.github.io/jlbind/vignettes/technical-details.llms.md)
+- [Using packages built on jlbind](https://bjarkehautop.github.io/jlbind/vignettes/using-clients.llms.md)
+- [JLBind reference](https://bjarkehautop.github.io/jlbind/vignettes/articles/jlbind-reference.llms.md)
+- [Performance](https://bjarkehautop.github.io/jlbind/vignettes/articles/performance.llms.md)
+
+## Reference
+
+### Building the library
+
+Compile the Julia code of the installed packages that use jlbind.
+
+- [`install_library()`](https://bjarkehautop.github.io/jlbind/reference/install_library.llms.md): Build the Julia library
+- [`build_library()`](https://bjarkehautop.github.io/jlbind/reference/build_library.llms.md): Build a Julia library from specific packages
+- [`remove_library()`](https://bjarkehautop.github.io/jlbind/reference/remove_library.llms.md): Remove the Julia library
+- [`jlbind_clients()`](https://bjarkehautop.github.io/jlbind/reference/jlbind_clients.llms.md): List the packages that use jlbind
+
+### At run time
+
+Bind a package to the compiled library, and check on it.
+
+- [`bind_client()`](https://bjarkehautop.github.io/jlbind/reference/bind_client.llms.md): Bind a package to the Julia library
+- [`is_bound()`, `check_bound()`](https://bjarkehautop.github.io/jlbind/reference/is_bound.llms.md): Check whether a package is bound to the Julia library
+- [`jlbind_sitrep()`](https://bjarkehautop.github.io/jlbind/reference/jlbind_sitrep.llms.md): Report on the jlbind setup
+- [`object_count()`](https://bjarkehautop.github.io/jlbind/reference/object_count.llms.md): Count the Julia objects R holds
+
+### Package development
+
+Set up a package to use jlbind.
+
+- [`use_jlbind()`](https://bjarkehautop.github.io/jlbind/reference/use_jlbind.llms.md): Set up a package to use jlbind
+- [`update_entrypoints()`](https://bjarkehautop.github.io/jlbind/reference/update_entrypoints.llms.md): Update the list of Julia functions R can call
+- [`use_jlbind_ci()`](https://bjarkehautop.github.io/jlbind/reference/use_jlbind_ci.llms.md): Check a package with its Julia code on GitHub Actions
+
+### Pre-built libraries
+
+Offer libraries that users download instead of building.
+
+- [`use_jlbind_binaries()`](https://bjarkehautop.github.io/jlbind/reference/use_jlbind_binaries.llms.md): Offer pre-built libraries with GitHub Actions
+- [`build_binary()`](https://bjarkehautop.github.io/jlbind/reference/build_binary.llms.md): Build a pre-built library for a package
+- [`record_binaries()`](https://bjarkehautop.github.io/jlbind/reference/record_binaries.llms.md): List the pre-built libraries of a release in a package
+
+## Optional
+
+- [Authors and Citation](https://bjarkehautop.github.io/jlbind/authors.llms.md)
+- [Contributing to jlbind](https://bjarkehautop.github.io/jlbind/CONTRIBUTING.llms.md)
+- [License](https://bjarkehautop.github.io/jlbind/LICENSE-text.llms.md)
+- [MIT License](https://bjarkehautop.github.io/jlbind/LICENSE.llms.md)
+- [Changelog](https://bjarkehautop.github.io/jlbind/NEWS.llms.md)

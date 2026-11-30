@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Function reference – jlbind 0.0.0.9000</title>
+<title>Function reference – jlbind 0.1.0.9000</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -31,9 +31,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script><link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e150bc9ec7ea4aa06522935bd5a8ad25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-a491920b819315d71cc37a87f41fc149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e150bc9ec7ea4aa06522935bd5a8ad25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-4adabcaa3e5f74716915fb4b37ff1229.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-170d0cf0540ba359aa1d99f395a9d4ee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,13 +75,13 @@ visitors who prefer it, before Quarto reads the stored choice.
     // No localStorage: keep Quarto's light default.
   }
 })();
-</script><meta property="og:title" content="Function reference – jlbind 0.0.0.9000">
+</script><meta property="og:title" content="Function reference – jlbind 0.1.0.9000">
 <meta property="og:description" content="Bind R Packages to Compiled Julia Code">
 <meta property="og:image" content="https://bjarkehautop.github.io/jlbind/man/figures/logo.png">
-<meta property="og:site_name" content="jlbind 0.0.0.9000">
+<meta property="og:site_name" content="jlbind 0.1.0.9000">
 <meta property="og:image:height" content="600">
 <meta property="og:image:width" content="520">
-<meta name="twitter:title" content="Function reference – jlbind 0.0.0.9000">
+<meta name="twitter:title" content="Function reference – jlbind 0.1.0.9000">
 <meta name="twitter:description" content="Bind R Packages to Compiled Julia Code">
 <meta name="twitter:image" content="https://bjarkehautop.github.io/jlbind/man/figures/logo.png">
 <meta name="twitter:card" content="summary">
@@ -261,7 +261,7 @@ visitors who prefer it, before Quarto reads the stored choice.
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">jlbind 0.0.0.9000</span>
+    <span class="navbar-title">jlbind 0.1.0.9000</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -316,6 +316,10 @@ visitors who prefer it, before Quarto reads the stored choice.
   </li>  
     </ul>
 </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../NEWS.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -334,6 +338,7 @@ visitors who prefer it, before Quarto reads the stored choice.
 <li><a href="#building-the-library" id="toc-building-the-library" class="nav-link active" data-scroll-target="#building-the-library">Building the library</a></li>
   <li><a href="#at-run-time" id="toc-at-run-time" class="nav-link" data-scroll-target="#at-run-time">At run time</a></li>
   <li><a href="#package-development" id="toc-package-development" class="nav-link" data-scroll-target="#package-development">Package development</a></li>
+  <li><a href="#pre-built-libraries" id="toc-pre-built-libraries" class="nav-link" data-scroll-target="#pre-built-libraries">Pre-built libraries</a></li>
   </ul></nav>
 </div>
 <!-- main -->
@@ -426,6 +431,27 @@ Update the list of Julia functions R can call
 </dt>
 <dd>
 Check a package with its Julia code on GitHub Actions
+</dd>
+</dl></section><section id="pre-built-libraries" class="level2"><h2 class="anchored" data-anchor-id="pre-built-libraries">Pre-built libraries</h2>
+<p>Offer libraries that users download instead of building.</p>
+<dl class="ref-index">
+<dt>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t13" href="./use_jlbind_binaries.html">use_jlbind_binaries</a>()</code>
+</dt>
+<dd>
+Offer pre-built libraries with GitHub Actions
+</dd>
+<dt>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t14" href="./build_binary.html">build_binary</a>()</code>
+</dt>
+<dd>
+Build a pre-built library for a package
+</dd>
+<dt>
+<code><a class="quartodown-tip-ref" data-quartodown-tip="t15" href="./record_binaries.html">record_binaries</a>()</code>
+</dt>
+<dd>
+List the pre-built libraries of a release in a package
 </dd>
 </dl></section></main><!-- /main --><style>
 .quartodown-theme-switching * {
@@ -1258,7 +1284,7 @@ Check a package with its Julia code on GitHub Actions
   <span class="at">cpu_target</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">julia_args</span> <span class="at">=</span> <span class="cn">NULL</span>,
   <span class="at">bundle</span> <span class="at">=</span> <span class="cn">FALSE</span>,
-  <span class="at">private</span> <span class="at">=</span> <span class="cn">NULL</span>
+  <span class="co"># ... 2 more lines</span>
 )</code><span class="quartodown-tip-brief">Build the Julia library</span>
 </div>
 <div data-for="t2">
@@ -1303,6 +1329,22 @@ Check a package with its Julia code on GitHub Actions
 </div>
 <div data-for="t12">
 <code class="quartodown-tip-sig"><span class="fu">use_jlbind_ci</span>(<span class="at">path</span> <span class="at">=</span> <span class="st">"."</span>, <span class="at">overwrite</span> <span class="at">=</span> <span class="cn">FALSE</span>)</code><span class="quartodown-tip-brief">Check a package with its Julia code on GitHub Actions</span>
+</div>
+<div data-for="t13">
+<code class="quartodown-tip-sig"><span class="fu">use_jlbind_binaries</span>(<span class="at">path</span> <span class="at">=</span> <span class="st">"."</span>, <span class="at">overwrite</span> <span class="at">=</span> <span class="cn">FALSE</span>)</code><span class="quartodown-tip-brief">Offer pre-built libraries with GitHub Actions</span>
+</div>
+<div data-for="t14">
+<code class="quartodown-tip-sig"><span class="fu">build_binary</span>(
+  <span class="at">path</span> <span class="at">=</span> <span class="st">"."</span>,
+  <span class="at">out</span> <span class="at">=</span> <span class="st">"binary"</span>,
+  <span class="at">prune</span> <span class="at">=</span> <span class="cn">NULL</span>,
+  <span class="at">check</span> <span class="at">=</span> <span class="cn">TRUE</span>,
+  <span class="at">cpu_target</span> <span class="at">=</span> <span class="st">"sysimage"</span>,
+  <span class="at">julia</span> <span class="at">=</span> <span class="cn">NULL</span>
+)</code><span class="quartodown-tip-brief">Build a pre-built library for a package</span>
+</div>
+<div data-for="t15">
+<code class="quartodown-tip-sig"><span class="fu">record_binaries</span>(<span class="at">path</span> <span class="at">=</span> <span class="st">"."</span>, <span class="at">repo</span> <span class="at">=</span> <span class="cn">NULL</span>, <span class="at">tag</span> <span class="at">=</span> <span class="cn">NULL</span>)</code><span class="quartodown-tip-brief">List the pre-built libraries of a release in a package</span>
 </div>
 </div>
 </body>
