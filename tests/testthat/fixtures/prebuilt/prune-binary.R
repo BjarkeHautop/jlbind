@@ -11,6 +11,11 @@ function(dir) {
     "libatomic",
     "libgcc_s",
     "libopenlibm",
+    # Opened by name after Julia starts: PCRE2 for any Regex, GMP and MPFR for
+    # BigInt and BigFloat.
+    "libpcre2",
+    "libgmp",
+    "libmpfr",
     # The GCC runtime, which Windows lacks.
     if (.Platform$OS.type == "windows") {
       c("libgcc_s_seh", "libwinpthread", "libstdc++", "libssp")

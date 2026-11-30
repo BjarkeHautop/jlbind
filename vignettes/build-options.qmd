@@ -120,17 +120,19 @@ calls BLAS) and for a tiny package:
   | ------------------------------ | -------------------------: | ------: | ------------------: | ------: |
   | Not bundled (needs Julia)      |                     9.8 MB |  9.3 MB |              1.9 MB |  1.9 MB |
   | Bundled, or a private library  |                      88 MB |  116 MB |               29 MB |   62 MB |
-  | Bundled and removed by hand    |                      17 MB |   16 MB |              9.0 MB |  9.1 MB |
-  | The same, archived (`.tar.gz`) |                     6.8 MB |  5.8 MB |              4.4 MB |  3.4 MB |
+  | Bundled and removed by hand    |                      20 MB |   18 MB |               11 MB |   11 MB |
+  | The same, archived (`.tar.gz`) |                     8.2 MB |  6.5 MB |              5.7 MB |  4.1 MB |
 
 ### Removing more by hand
 
 To get the last rows, delete `jlbind-bundle/share`, and everything in
 `jlbind-bundle/lib` and `jlbind-bundle/lib/julia` except `libjulia`,
-`libjulia-internal`, `libunwind`, `libz`, `libzstd`, `libatomic`, `libgcc_s` and
-`libopenlibm`. In a private library, under
-`tools::R_user_dir("jlbind", "cache")`, the names of `libjulia` and
-`libjulia-internal` start with the library's salt, such as `jl0f5ce2_`.
+`libjulia-internal`, `libunwind`, `libz`, `libzstd`, `libatomic`, `libgcc_s`,
+`libopenlibm`, and `libpcre2-8`, `libgmp` and `libmpfr`, which Julia opens by
+name after it starts (for any `Regex`, and for `BigInt` and `BigFloat`). In a
+private library, under `tools::R_user_dir("jlbind", "cache")`, the names of
+`libjulia` and `libjulia-internal` start with the library's salt, such as
+`jl0f5ce2_`.
 
 Then run `strip` on the library itself (`jlbind.so` or `jlbind.dylib`) on Linux
 and macOS, and on the DLLs in `jlbind-bundle` on Windows, most of whose size is
