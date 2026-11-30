@@ -29,7 +29,9 @@ const SECTIONS = [
         "Building R objects",
         "To build a result yourself, without a copy, declare the entrypoint to return " *
         "`SEXP` and use these, which call R's C API directly. Most don't check their " *
-        "arguments, so a wrong type or index crashes R instead of giving an error.",
+        "arguments, so a wrong type or index crashes R instead of giving an error. " *
+        "[Building results in place](https://bjarkehautop.github.io/jlbind/vignettes/" *
+        "technical-details.html#building-results-in-place) walks through an example.",
         [
             ["SEXP"],
             ["@R"],
