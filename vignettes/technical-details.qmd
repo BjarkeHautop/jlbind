@@ -98,10 +98,11 @@ package's files or your package's version have changed since it was built.
 
 ::: {.callout-note title="The development library is only used when your package loads first"}
 A library that has loaded cannot be replaced, so the `.jlbind/` library is used
-only if your package is the first jlbind client loaded in the R session. On
-Linux and macOS, `build_library(private = TRUE)` gives the development library
-its own copy of the Julia runtime, so it loads alongside the shared library
-whatever the order.
+only if your package is the first jlbind client loaded in the R session.
+`build_library(private = TRUE)` gives the development library its own copy of
+the Julia runtime, so it loads alongside the shared library whatever the order.
+On Windows, that needs an unreleased JuliaC (see [private
+libraries](libraries.html#private-libraries)).
 :::
 
 If you need to use a library stored elsewhere, set the `JLBIND_LIBRARY`
@@ -241,18 +242,72 @@ take an `RVector{Float64}` (or `RVector{Int32}`, `RVector{UInt8}`). That is an
 `AbstractVector` viewing R's memory, without checking for `NA`. It is valid only
 until the call returns, so don't store it.
 
+### Building results in place
+
+A returned Julia value is copied into a new R object. For a large result, such
+as an edge list of millions of rows, a function can instead build the R object
+itself and fill it in place: declare it to return `SEXP` and use JLBind's
+wrappers of R's C API, listed under [Building R
+objects](https://bjarkehautop.github.io/jlbind/vignettes/articles/jlbind-reference.html#building-r-objects)
+in the JLBind reference. For example, the nonzero entries of a weighted
+adjacency matrix as a data frame:
+
+```julia
+using JLBind: alloc, protect, unprotect, mkchar, string_elt, set_string_elt,
+    real_ptr, data_frame, STRSXP, REALSXP
+
+function edge_list(adj::Matrix{Float64}, names::Vector{String})
+    n = length(names)
+    size(adj) == (n, n) ||
+        throw(ArgumentError("adj must be a square matrix with a row per name"))
+    # Each name as an R string, made once and shared by every row it is in.
+    labels = protect(alloc(STRSXP, n))
+    for (i, name) in enumerate(names)
+        set_string_elt(labels, i - 1, mkchar(name))
+    end
+    k = count(!iszero, adj)
+    from = protect(alloc(STRSXP, k))
+    to = protect(alloc(STRSXP, k))
+    weight = protect(alloc(REALSXP, k))
+    w = real_ptr(weight)
+    row = 0
+    for j = 1:n, i = 1:n
+        iszero(adj[i, j]) && continue
+        set_string_elt(from, row, string_elt(labels, i - 1))
+        set_string_elt(to, row, string_elt(labels, j - 1))
+        row += 1
+        unsafe_store!(w, adj[i, j], row)
+    end
+    out = data_frame(["from", "to", "weight"], SEXP[from, to, weight])
+    unprotect(4)
+    return out
+end
+
+@rcall edge_list(adj::Matrix{Float64}, names::Vector{String})::SEXP
+```
+
+This is about twice as fast as returning the columns as an `RDataFrame`.
+
+Any allocation can trigger R's garbage collector, so `protect` each new object
+until it is returned and `unprotect` the same number at the end. The indices
+aren't checked, so check sizes before writing; `set_string_elt` counts from 0
+and `unsafe_store!` from 1. To fill a numeric vector from a Julia array, copy it
+in one go:
+
+```julia
+GC.@preserve x unsafe_copyto!(real_ptr(out), pointer(x), length(x))
+```
+
 ### Your own types
 
 `JLBind` is jlbind's own Julia package, which every binding package depends on,
 so write `JLBind.foo` as it is rather than with the name of your package.
 
 A binding package can support additional types by defining methods for
-`JLBind.from_sexp(::Type{T}, x::SEXP)` and `JLBind.to_sexp(x::T)`. `JLBind` also
-provides helpers for building R objects directly, such as `JLBind.data_frame()`
-for a data frame whose columns are not known when the library is compiled, and
-`JLBind.alloc()` and `JLBind.alloc_matrix()` for a vector or matrix to fill in
-place, without a copy in Julia first. The [JLBind
-reference](articles/jlbind-reference.qmd) documents all of them.
+`JLBind.from_sexp(::Type{T}, x::SEXP)` and `JLBind.to_sexp(x::T)`, which can
+build the R object with the helpers of [Building results in
+place](#building-results-in-place), such as `JLBind.data_frame()` for a data
+frame whose columns are not known when the library is compiled.
 
 ::: {.callout-warning title="Avoid type piracy"}
 By default, every client is compiled into the same library, so a pirated method
@@ -421,7 +476,7 @@ The solution is to take the argument with `@nospecialize` and branch on the
 concrete types, making the call inside each branch, where the type is known.
 `@narrow s (A, B, ...) expr` does that: it evaluates `expr` with `s` narrowed to
 whichever of the listed types it is (see its
-[reference](articles/jlbind-reference.qmd#macro-narrow)):
+[reference](https://bjarkehautop.github.io/jlbind/vignettes/articles/jlbind-reference.html#macro-narrow)):
 
 ```julia
 circle(radius) = Circle(radius)
