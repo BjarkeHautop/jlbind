@@ -97,11 +97,13 @@ jobs:
       # RCall embeds skips: without it, R can't load its packages' shared
       # objects at startup, and exits with the error unprinted. The cache
       # restores Conda (RCall's dependency) without the environment its build
-      # made, so RCall is built again.
+      # made, so Conda can't load until it is built again. instantiate would
+      # build a newly released RCall without rebuilding Conda first, so leave
+      # building to Pkg.build, which builds Conda before RCall.
       - name: Set up RCall
         run: |
           echo "LD_LIBRARY_PATH=$(R RHOME)/lib" >> "$GITHUB_ENV"
-          julia --project=inst/julia/JLBind -e 'using Pkg; Pkg.instantiate()'
+          julia --project=inst/julia/JLBind -e 'using Pkg; Pkg.instantiate(allow_build = false)'
           julia --project=inst/julia/JLBind/test -e 'using Pkg; Pkg.build("RCall")'
 
       - uses: julia-actions/julia-runtest@v1
