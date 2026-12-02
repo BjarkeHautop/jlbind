@@ -90,6 +90,62 @@ jobs:
         with:
           subject-path: binary/*.tar.gz
 
+      # The release notes: the version's section of NEWS.md, how to install,
+      # the libraries with their hashes, and how to verify their attestations.
+      - name: Write the release notes
+        run: |
+          package=$(sed -n 's/^Package: *//p' DESCRIPTION)
+          version=$(sed -n 's/^Version: *//p' DESCRIPTION)
+          tag="v$version"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag"
+          {
+            # The section of NEWS.md whose heading names this version, with
+            # its headings demoted below "## Changes".
+            if [ -f NEWS.md ]; then
+              v=$(echo "$version" | sed 's/\./[.]/g')
+              news=$(awk -v v="(^|[^0-9.])$v([^0-9.]|\$)" '
+                /^#+ / {
+                  match($0, /^#+/)
+                  if (found && RLENGTH <= level) exit
+                  if (!found && $0 ~ v) { found = 1; level = RLENGTH; next }
+                  if (found) for (i = level; i < 2; i++) $0 = "#" $0
+                }
+                found { print }
+              ' NEWS.md)
+              if [ -n "$(echo "$news" | tr -d '[:space:]')" ]; then
+                printf '## Changes\n%s\n\n' "$news"
+              fi
+            fi
+            printf '## Install %s %s\n\n' "$package" "$version"
+            printf '```r\npak::pak("%s@%s")\n```\n\n' "$GITHUB_REPOSITORY" "$tag"
+            printf 'Then either build its library with Julia:\n\n'
+            printf '```r\njlbind::install_library("%s")\n```\n\n' "$package"
+            printf 'or download a pre-built library, which needs no Julia:\n\n'
+            printf '```r\njlbind::install_library("%s", method = "download")\n```\n\n' "$package"
+            printf '## Pre-built libraries\n\n'
+            printf '| File | Platform | SHA-256 |\n|---|---|---|\n'
+            for file in binary/*.tar.gz; do
+              name=$(basename "$file")
+              case "$name" in
+                *_Linux-x86_64.tar.gz) platform="Linux x86-64" ;;
+                *_Linux-aarch64.tar.gz) platform="Linux ARM64" ;;
+                *_Darwin-aarch64.tar.gz) platform="macOS (Apple silicon)" ;;
+                *_Darwin-x86_64.tar.gz) platform="macOS (Intel)" ;;
+                *_Windows-x86_64.tar.gz) platform="Windows x86-64" ;;
+                *) platform="${name##*_}"; platform="${platform%.tar.gz}" ;;
+              esac
+              hash=$(sha256sum "$file" | cut -d ' ' -f 1)
+              printf '| [%s](%s/%s) | %s | `%s` |\n' "$name" "$url" "$name" "$platform" "$hash"
+            done
+            printf '\n`install_library()` checks the download against the hash the package lists in `inst/jlbind/binaries`.\n\n'
+            printf '## Verify the build provenance\n\n'
+            printf 'Each library has a [build provenance attestation](%s/%s/attestations), showing it was built by this workflow and from which commit. Verify one with the [GitHub CLI](https://cli.github.com/manual/gh_attestation_verify):\n\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY"
+            printf '```sh\ngh attestation verify %s --repo %s\n```\n' \
+              "$(basename "$(ls binary/*.tar.gz | head -n 1)")" "$GITHUB_REPOSITORY"
+          } > notes.md
+          cat notes.md
+
       # A published release is never changed: its libraries are the ones its
       # hashes were recorded from.
       - name: Attach the libraries to the draft release
@@ -105,9 +161,9 @@ jobs:
               exit 1
             fi
             gh release upload "$tag" binary/*.tar.gz --clobber
+            gh release edit "$tag" --notes-file notes.md
           else
             gh release create "$tag" binary/*.tar.gz --draft \
               --target "$GITHUB_SHA" --title "$package $version" \
-              --notes "Pre-built libraries for \`jlbind::install_library(\"$package\", method = \"download\")\`."
+              --notes-file notes.md
           fi
-          sha256sum binary/*.tar.gz
