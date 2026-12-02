@@ -948,7 +948,23 @@ visitors who prefer it, before Quarto reads the stored choice.
 <button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button>
 </div>
 <p>The first call that uses a loaded object rebuilds it, which needs the compiled library.</p>
-<p><code>.jlbind_saved_state()</code> only runs when saving, through an ALTREP vector in the reference’s <code>jlbind_state</code> attribute. Creating this vector adds about 400 ns to each new reference.</p>
+<p><code>.jlbind_saved_state()</code> is called only when a reference is saved, not each time one is created. Making a type savable makes creating each of its references about 400 ns slower.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>How saving works
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>R can’t run code when it saves an external pointer, so jlbind attaches a small ALTREP vector to each reference of a savable type, in its <code>jlbind_state</code> attribute. R does run code when it saves an ALTREP vector, and that code calls your <code>.jlbind_saved_state()</code>. Creating this vector is where the 400 ns go.</p>
+</div>
+</div>
+</div>
 </section></section><section id="errors" class="level2"><h2 class="anchored" data-anchor-id="errors">Errors</h2>
 <p>If a function called through <code>@rcall</code> throws a Julia exception, jlbind turns it into an R error. The messages from <code>ArgumentError</code>, <code>ErrorException</code>, <code>DimensionMismatch</code>, <code>OverflowError</code>, and <code>AssertionError</code> are passed through. Other exceptions are summarized.</p>
 </section><section id="compilation-constraints-trimming" class="level2"><h2 class="anchored" data-anchor-id="compilation-constraints-trimming">Compilation constraints (trimming)</h2>

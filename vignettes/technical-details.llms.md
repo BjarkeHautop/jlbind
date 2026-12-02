@@ -300,7 +300,11 @@ In R, define `.jlbind_saved_state()`, which returns that data as a list of plain
 
 The first call that uses a loaded object rebuilds it, which needs the compiled library.
 
-`.jlbind_saved_state()` only runs when saving, through an ALTREP vector in the reference’s `jlbind_state` attribute. Creating this vector adds about 400 ns to each new reference.
+`.jlbind_saved_state()` is called only when a reference is saved, not each time one is created. Making a type savable makes creating each of its references about 400 ns slower.
+
+> **NOTE:**
+>
+> R can’t run code when it saves an external pointer, so jlbind attaches a small ALTREP vector to each reference of a savable type, in its `jlbind_state` attribute. R does run code when it saves an ALTREP vector, and that code calls your `.jlbind_saved_state()`. Creating this vector is where the 400 ns go.
 
 ## Errors
 
