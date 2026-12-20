@@ -84,9 +84,7 @@ for types, errors and compilation constraints.
 - [CausalStructures](https://bjarkehautop.github.io/CausalStructures/): causal
   graphs (DAGs, CPDAGs, PAGs, ...) and identification, from
   [CausalStructures.jl](https://github.com/BjarkeHautop/CausalStructures.jl).
-  Its [binding
-  package](https://github.com/BjarkeHautop/CausalStructures/blob/main/inst/julia/src/csjl.jl)
-  shows some advanced usage, such as:
+  Its binding package shows some advanced usage, such as:
   - R holds graphs of an abstract type (`RRef{CausalGraph}`), and each function
     branches on the concrete class (DAG, PAG, ...) with `@narrow`.
   - Graphs survive `saveRDS()`/`readRDS()` via ALTREP (`r_saved_by` and
