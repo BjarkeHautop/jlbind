@@ -269,6 +269,13 @@ cp(joinpath(IMAGE, "Manifest.toml"), joinpath(OUT, "Manifest.toml"); force = tru
 quietly() do io
     Pkg.activate(; temp = true, io)
     Pkg.add(Pkg.PackageSpec(name = "JuliaC", version = "0.3"); io)
+    # JuliaC <= 0.3.14 finds the libraries of stdlibs through
+    # `PackageCompiler.jll_mapping`, which PackageCompiler 2.4.6 removed, so
+    # bundling fails with both.
+    version(name) = only(d.version for d in values(Pkg.dependencies()) if d.name == name)
+    if version("JuliaC") <= v"0.3.14" && version("PackageCompiler") >= v"2.4.6"
+        Pkg.add(Pkg.PackageSpec(name = "PackageCompiler", version = "2.4.5"); io)
+    end
 end
 
 using JuliaC
