@@ -29,15 +29,9 @@ local_install <- function(..., env = parent.frame()) {
   # covr and its dependencies, but not the other packages in their libraries.
   if (identical(Sys.getenv("R_COVR"), "true")) {
     covr_lib <- withr::local_tempdir(.local_envir = env)
-    deps <- tools::package_dependencies(
-      "covr",
-      db = utils::installed.packages(),
-      which = c("Depends", "Imports", "LinkingTo"),
-      recursive = TRUE
-    )[[1]]
     pkgs <- setdiff(
-      c("covr", deps),
-      rownames(utils::installed.packages(.Library))
+      hard_dependencies("covr"),
+      list.files(.Library)
     )
     file.symlink(find.package(pkgs), file.path(covr_lib, pkgs))
     libpath <- c(libpath, covr_lib)
@@ -46,4 +40,22 @@ local_install <- function(..., env = parent.frame()) {
     install(path)
   }
   libpath
+}
+
+# `pkg` and the installed packages it needs, recursively.
+hard_dependencies <- function(pkg) {
+  found <- character()
+  while (length(pkg)) {
+    found <- c(found, pkg)
+    fields <- unlist(lapply(pkg, function(p) {
+      utils::packageDescription(
+        p,
+        fields = c("Depends", "Imports", "LinkingTo")
+      )
+    }))
+    deps <- trimws(unlist(strsplit(fields[!is.na(fields)], ",")))
+    deps <- sub("[[:space:](].*$", "", deps)
+    pkg <- setdiff(deps[nzchar(deps)], c("R", found))
+  }
+  found
 }
